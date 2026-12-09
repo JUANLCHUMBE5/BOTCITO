@@ -1,0 +1,10 @@
+=== 1. DATA/TRAINING/RAW MANIFEST ===
+
+=== 2. CAUSAL REPLAY ABLATION ON 68 ZONE_BOS_RETEST RECORDS ===
+ZBR records with 69D vector: 68/68
+Non-constant dimensions in ZBR 69D: 59/69 -> indices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+  C0_RAG_v2_actual_69D       | Actionable= 0/68 | Vetoed= 0 (W=0, PnL=$  +0.00, R= +0.00R) | Kept=68 (WR= 55.9%, PnL=$ +33.28, R= +1.56R)
+  RAG_v2_fixed_no_zscore     | Actionable=20/68 | Vetoed= 6 (W=4, PnL=$ +32.55, R= +1.32R) | Kept=62 (WR= 54.8%, PnL=$  +0.73, R= +0.24R)
+  RAG_v3_14D_compact         | Actionable=17/68 | Vetoed= 7 (W=4, PnL=$  +3.20, R= +0.13R) | Kept=61 (WR= 55.7%, PnL=$ +30.08, R= +1.43R)
+  RAG_v3_24D                 | Actionable=14/68 | Vetoed= 5 (W=2, PnL=$  -3.26, R= -0.16R) | Kept=63 (WR= 57.1%, PnL=$ +36.54, R= +1.72R)
+  RAG_v3_32D                 | Actionable=14/68 | Vetoed= 6 (W=3, PnL=$  +0.40, R= -0.01R) | Kept=62 (WR= 56.5%, PnL=$ +32.88, R= +1.56R)

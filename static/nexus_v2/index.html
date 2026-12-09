@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexus Quantum V2 — BOTXRP</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2.1" />
+</head>
+<body>
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <span class="brand-text">NEXUS QUANTUM V2</span>
+      <button id="toggleSidebar" class="btn" title="Plegar">☰</button>
+    </div>
+    <button class="nav-btn active" data-route="overview">📊 <span class="nav-label">Overview</span></button>
+    <button class="nav-btn" data-route="terminal">📈 <span class="nav-label">Trading Terminal</span></button>
+    <button class="nav-btn" data-route="portfolio">💼 <span class="nav-label">Portfolio</span></button>
+    <button class="nav-btn" data-route="strategies">⚙️ <span class="nav-label">Strategies</span></button>
+    <button class="nav-btn" data-route="risk">🛡️ <span class="nav-label">Risk Management</span></button>
+    <button class="nav-btn" data-route="ai">🧠 <span class="nav-label">AI Intelligence</span></button>
+    <button class="nav-btn" data-route="shadow">🔬 <span class="nav-label">Shadow Lab</span></button>
+    <button class="nav-btn" data-route="health">❤️ <span class="nav-label">System Health</span></button>
+    <button class="nav-btn" data-route="settings">🔧 <span class="nav-label">Settings</span></button>
+  </aside>
+  <div class="main">
+    <header class="header">
+      <div>
+        <strong id="pageTitle">Overview</strong>
+        <span class="muted" style="margin-left:12px;">Solo Lectura | Puerto 8083 | Cero Órdenes</span>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span id="lastUpdate" class="muted">Actualizando...</span>
+        <button id="themeBtn" class="btn">🌓 Tema</button>
+      </div>
+    </header>
+    <main id="appContent" class="content"></main>
+  </div>
+  <script type="module" src="/static/app.js?v=2.1"></script>
+</body>
+</html>

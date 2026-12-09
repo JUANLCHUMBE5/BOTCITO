@@ -1,0 +1,288 @@
+2026-12-03 20:00:11,782 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3739.58000
+2026-12-03 20:00:54,816 | INFO | bot-cuenta_demo_30usd-US500m | 🧠 RAG Memory: Registrado trade en US500m (SHORT, PnL: 0.53 USD). Memoria total: 565
+2026-12-03 20:01:15,715 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Orden MT5 completada con éxito. Ticket: 792021839
+2026-12-03 20:01:16,742 | INFO | bot-cuenta_demo_30usd-XAUUSDm | 🛡️ Trailing Stop actualizado en MT5 para XAUUSDm: SL=3737.282 (Ticket 791970863)
+2026-12-03 20:01:33,593 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3740.30400
+2026-12-03 20:02:20,070 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3740.30400
+2026-12-03 20:03:18,921 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3740.42000
+2026-12-03 20:04:14,668 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3740.91400
+2026-12-03 20:05:10,289 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3740.91400
+2026-12-03 20:06:23,366 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3740.91400
+2026-12-03 20:07:15,679 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3741.18500
+2026-12-03 20:08:15,246 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3743.83100
+2026-12-03 20:08:56,100 | INFO | bot-cuenta_demo_30usd-USTECm | Orden MT5 completada con éxito. Ticket: 792048637
+2026-12-03 20:08:57,009 | INFO | bot-cuenta_demo_30usd-USTECm | 🛡️ Trailing Stop actualizado en MT5 para USTECm: SL=27636.82 (Ticket 791993048)
+2026-12-03 20:09:09,192 | INFO | bot-cuenta_demo_30usd-US500m | Orden MT5 completada con éxito. Ticket: 792049653
+2026-12-03 20:09:21,898 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3747.34300
+2026-12-03 20:10:27,538 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3746.82100
+2026-12-03 20:10:28,619 | INFO | bot-cuenta_demo_30usd-EURJPYm | 🛡️ SetupCircuitBreaker: Cooldown finalizado para EURJPYm | zone_bos_retest_m5_short | SHORT
+2026-12-03 20:11:11,493 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3746.82100
+2026-12-03 20:12:13,764 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=False, momentum contrario=False, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3746.82100
+2026-12-03 20:13:25,296 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=True, momentum contrario=True, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3746.82100
+2026-12-03 20:14:08,724 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Gestión estructural XAUUSDm LONG: M1 ruptura=True, momentum contrario=True, M5 contrario=False, M15 contrario=False, BOS M5=False, nivel=3744.35900
+2026-12-03 20:15:13,781 | INFO | bot-cuenta_demo_30usd-XAUUSDm | 🧠 RAG Memory: Registrado trade en XAUUSDm (LONG, PnL: 11.17 USD). Memoria total: 566
+2026-12-03 20:25:39,000 | INFO | MainThread | Exchange: exness | Modo activo: demo | Símbolos: USDJPYm, EURUSDm, GBPUSDm, GBPJPYm, AUDUSDm, EURJPYm, XAUUSDm, XAGUSDm, BTCUSDTm, ETHUSDm, SOLUSDm, USOILm, UKOILm, USTECm, US30m, US500m, NVDAm, TSLAm, AAPLm, AMDm
+2026-12-03 20:25:39,036 | INFO | MainThread | Conexión a PostgreSQL EXITOSA (Host: 127.0.0.1:5433 | DB: trading_bot). Datos visibles en pgAdmin.
+2026-12-03 20:25:39,050 | INFO | MainThread | Memoria RAG cargada: 566 arquetipos de mercado disponibles
+2026-12-03 20:25:42,400 | INFO | MainThread | Terminal MT5 enlazado (C:\Program Files\MetaTrader 5\terminal64.exe); sesión verificada para 480694529 en Exness-MT5Trial11.
+2026-12-03 20:25:46,807 | INFO | MainThread | 🚀 Dashboard Web iniciado y disponible en: http://localhost:8082
+2026-12-03 20:25:46,808 | INFO | bot-cuenta_demo_30usd-USDJPYm | Iniciando worker para cuenta_demo_30usd en USDJPYm
+2026-12-03 20:25:46,838 | INFO | bot-cuenta_demo_30usd-EURUSDm | Iniciando worker para cuenta_demo_30usd en EURUSDm
+2026-12-03 20:25:46,849 | INFO | bot-cuenta_demo_30usd-GBPUSDm | Iniciando worker para cuenta_demo_30usd en GBPUSDm
+2026-12-03 20:25:46,900 | INFO | bot-cuenta_demo_30usd-GBPJPYm | Iniciando worker para cuenta_demo_30usd en GBPJPYm
+2026-12-03 20:25:46,931 | INFO | bot-cuenta_demo_30usd-AUDUSDm | Iniciando worker para cuenta_demo_30usd en AUDUSDm
+2026-12-03 20:25:46,997 | INFO | bot-cuenta_demo_30usd-EURJPYm | Iniciando worker para cuenta_demo_30usd en EURJPYm
+2026-12-03 20:25:47,030 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Iniciando worker para cuenta_demo_30usd en XAUUSDm
+2026-12-03 20:25:47,047 | INFO | bot-cuenta_demo_30usd-XAGUSDm | Iniciando worker para cuenta_demo_30usd en XAGUSDm
+2026-12-03 20:25:47,119 | INFO | bot-cuenta_demo_30usd-BTCUSDTm | Iniciando worker para cuenta_demo_30usd en BTCUSDTm
+2026-12-03 20:25:47,173 | INFO | bot-cuenta_demo_30usd-ETHUSDm | Iniciando worker para cuenta_demo_30usd en ETHUSDm
+2026-12-03 20:25:47,214 | INFO | bot-cuenta_demo_30usd-SOLUSDm | Iniciando worker para cuenta_demo_30usd en SOLUSDm
+2026-12-03 20:25:47,254 | INFO | bot-cuenta_demo_30usd-USOILm | Iniciando worker para cuenta_demo_30usd en USOILm
+2026-12-03 20:25:47,264 | INFO | bot-cuenta_demo_30usd-UKOILm | Iniciando worker para cuenta_demo_30usd en UKOILm
+2026-12-03 20:25:47,291 | INFO | bot-cuenta_demo_30usd-USTECm | Iniciando worker para cuenta_demo_30usd en USTECm
+2026-12-03 20:25:47,346 | INFO | bot-cuenta_demo_30usd-US30m | Iniciando worker para cuenta_demo_30usd en US30m
+2026-12-03 20:25:47,355 | INFO | bot-cuenta_demo_30usd-US500m | Iniciando worker para cuenta_demo_30usd en US500m
+2026-12-03 20:25:47,422 | INFO | bot-cuenta_demo_30usd-NVDAm | Iniciando worker para cuenta_demo_30usd en NVDAm
+2026-12-03 20:25:47,483 | INFO | bot-cuenta_demo_30usd-TSLAm | Iniciando worker para cuenta_demo_30usd en TSLAm
+2026-12-03 20:25:47,531 | INFO | bot-cuenta_demo_30usd-AAPLm | Iniciando worker para cuenta_demo_30usd en AAPLm
+2026-12-03 20:25:47,568 | INFO | bot-cuenta_demo_30usd-AMDm | Iniciando worker para cuenta_demo_30usd en AMDm
+2026-12-03 20:25:56,170 | INFO | market-news-advisor | 📰 Resumen Macro IA (fuentes oficiales): **Hechos:** El BEA reportó (2 dic 2026) que el PIB real aumentó en 2.131 condados y disminuyó en 947 en 2025. Datos de mercado (4 dic 2026, 01:25 UTC): EURUSD 1.08095; XAUUSD 3736.9; USTEC 27669.55; US30 51169.95; US500 7407.41.
+2026-12-03 20:33:53,511 | INFO | bot-cuenta_demo_30usd-USTECm | 🧠 RAG Memory: Registrado trade en USTECm (LONG, PnL: 7.83 USD). Memoria total: 567
+2026-12-03 20:52:01,651 | ERROR | bot-cuenta_demo_30usd-SOLUSDm | operation=trading_cycle:cuenta_demo_30usd:SOLUSDm risk_critical=False failed: Error sincronizando balance y posiciones de SOLUSDm
+2026-12-03 20:52:01,725 | ERROR | bot-cuenta_demo_30usd-USOILm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,937 | ERROR | bot-cuenta_demo_30usd-GBPJPYm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,938 | ERROR | bot-cuenta_demo_30usd-NVDAm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,938 | ERROR | bot-cuenta_demo_30usd-NVDAm | operation=trading_cycle:cuenta_demo_30usd:NVDAm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:01,940 | ERROR | bot-cuenta_demo_30usd-BTCUSDTm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,946 | ERROR | bot-cuenta_demo_30usd-AUDUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,947 | ERROR | bot-cuenta_demo_30usd-TSLAm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,952 | ERROR | bot-cuenta_demo_30usd-GBPUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,954 | ERROR | bot-cuenta_demo_30usd-ETHUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,957 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,959 | ERROR | bot-cuenta_demo_30usd-USOILm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,961 | ERROR | bot-cuenta_demo_30usd-GBPJPYm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,961 | ERROR | bot-cuenta_demo_30usd-BTCUSDTm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,967 | ERROR | bot-cuenta_demo_30usd-AUDUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,967 | ERROR | bot-cuenta_demo_30usd-TSLAm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,969 | ERROR | bot-cuenta_demo_30usd-GBPUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,969 | ERROR | bot-cuenta_demo_30usd-XAUUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,972 | ERROR | bot-cuenta_demo_30usd-XAUUSDm | operation=trading_cycle:cuenta_demo_30usd:XAUUSDm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:01,973 | ERROR | bot-cuenta_demo_30usd-ETHUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,984 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,985 | ERROR | bot-cuenta_demo_30usd-USOILm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,988 | ERROR | bot-cuenta_demo_30usd-GBPJPYm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,988 | ERROR | bot-cuenta_demo_30usd-BTCUSDTm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,989 | ERROR | bot-cuenta_demo_30usd-AUDUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,989 | ERROR | bot-cuenta_demo_30usd-GBPUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,991 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,992 | ERROR | bot-cuenta_demo_30usd-GBPJPYm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,992 | ERROR | bot-cuenta_demo_30usd-BTCUSDTm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,994 | ERROR | bot-cuenta_demo_30usd-AUDUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:01,997 | ERROR | bot-cuenta_demo_30usd-GBPUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,010 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,013 | ERROR | bot-cuenta_demo_30usd-GBPJPYm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,029 | ERROR | bot-cuenta_demo_30usd-AUDUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,040 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,114 | ERROR | bot-cuenta_demo_30usd-GBPJPYm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,162 | ERROR | bot-cuenta_demo_30usd-AAPLm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,281 | ERROR | bot-cuenta_demo_30usd-AUDUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,354 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,525 | ERROR | bot-cuenta_demo_30usd-USTECm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,622 | ERROR | bot-cuenta_demo_30usd-USTECm | operation=trading_cycle:cuenta_demo_30usd:USTECm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:02,641 | ERROR | bot-cuenta_demo_30usd-AAPLm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,697 | ERROR | bot-cuenta_demo_30usd-EURJPYm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,718 | ERROR | bot-cuenta_demo_30usd-EURJPYm | operation=trading_cycle:cuenta_demo_30usd:EURJPYm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:02,774 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,848 | ERROR | bot-cuenta_demo_30usd-AAPLm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,849 | ERROR | bot-cuenta_demo_30usd-US500m | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,850 | ERROR | bot-cuenta_demo_30usd-US500m | operation=trading_cycle:cuenta_demo_30usd:US500m risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:02,851 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,852 | ERROR | bot-cuenta_demo_30usd-TSLAm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,869 | ERROR | bot-cuenta_demo_30usd-TSLAm | operation=trading_cycle:cuenta_demo_30usd:TSLAm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:02,884 | ERROR | bot-cuenta_demo_30usd-AAPLm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:02,999 | ERROR | bot-cuenta_demo_30usd-USOILm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,006 | ERROR | bot-cuenta_demo_30usd-USOILm | operation=trading_cycle:cuenta_demo_30usd:USOILm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:03,022 | ERROR | bot-cuenta_demo_30usd-BTCUSDTm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,160 | ERROR | bot-cuenta_demo_30usd-BTCUSDTm | operation=trading_cycle:cuenta_demo_30usd:BTCUSDTm risk_critical=False failed: Error sincronizando balance y posiciones de BTCUSDTm
+2026-12-03 20:52:03,176 | ERROR | bot-cuenta_demo_30usd-ETHUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,208 | ERROR | bot-cuenta_demo_30usd-ETHUSDm | operation=trading_cycle:cuenta_demo_30usd:ETHUSDm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:03,209 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,210 | ERROR | bot-cuenta_demo_30usd-AMDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,210 | ERROR | bot-cuenta_demo_30usd-AMDm | operation=trading_cycle:cuenta_demo_30usd:AMDm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:03,210 | ERROR | bot-cuenta_demo_30usd-UKOILm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,211 | ERROR | bot-cuenta_demo_30usd-UKOILm | operation=trading_cycle:cuenta_demo_30usd:UKOILm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:03,212 | ERROR | bot-cuenta_demo_30usd-AAPLm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,213 | ERROR | bot-cuenta_demo_30usd-USDJPYm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,213 | ERROR | bot-cuenta_demo_30usd-USDJPYm | operation=trading_cycle:cuenta_demo_30usd:USDJPYm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:03,213 | ERROR | bot-cuenta_demo_30usd-GBPUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,214 | ERROR | bot-cuenta_demo_30usd-GBPUSDm | operation=trading_cycle:cuenta_demo_30usd:GBPUSDm risk_critical=False failed: Error sincronizando balance y posiciones de GBPUSDm
+2026-12-03 20:52:03,215 | ERROR | bot-cuenta_demo_30usd-AAPLm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,216 | ERROR | bot-cuenta_demo_30usd-AUDUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,217 | ERROR | bot-cuenta_demo_30usd-AUDUSDm | operation=trading_cycle:cuenta_demo_30usd:AUDUSDm risk_critical=False failed: Error sincronizando balance y posiciones de AUDUSDm
+2026-12-03 20:52:03,217 | ERROR | bot-cuenta_demo_30usd-GBPJPYm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,218 | ERROR | bot-cuenta_demo_30usd-GBPJPYm | operation=trading_cycle:cuenta_demo_30usd:GBPJPYm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:03,219 | ERROR | bot-cuenta_demo_30usd-AAPLm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,221 | ERROR | bot-cuenta_demo_30usd-AAPLm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,341 | ERROR | bot-cuenta_demo_30usd-US30m | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,397 | ERROR | bot-cuenta_demo_30usd-US30m | operation=trading_cycle:cuenta_demo_30usd:US30m risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:03,552 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,553 | ERROR | bot-cuenta_demo_30usd-XAGUSDm | operation=trading_cycle:cuenta_demo_30usd:XAGUSDm risk_critical=False failed: Error sincronizando balance y posiciones de XAGUSDm
+2026-12-03 20:52:03,554 | ERROR | bot-cuenta_demo_30usd-AAPLm | No se pudo enlazar con el único terminal MT5 configurado (C:\Program Files\MetaTrader 5\terminal64.exe): -6 - Terminal: Authorization failed. No se intentarán otras instalaciones ni se cambiará la sesión.
+2026-12-03 20:52:03,555 | ERROR | bot-cuenta_demo_30usd-AAPLm | operation=trading_cycle:cuenta_demo_30usd:AAPLm risk_critical=False failed: MT5 no está conectado a la cuenta configurada.
+2026-12-03 20:52:03,878 | INFO | bot-cuenta_demo_30usd-EURUSDm | Terminal MT5 enlazado (C:\Program Files\MetaTrader 5\terminal64.exe); sesión verificada para 480694529 en Exness-MT5Trial11.
+2026-12-03 21:05:07,496 | INFO | bot-cuenta_demo_30usd-XAUUSDm | 📅 Calendario Macroeconómico actualizado: 10 eventos de alto impacto para esta semana.
+2026-12-03 21:05:47,446 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.0082 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:06:14,398 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.6162 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:06:27,930 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (27.3622 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:06:43,099 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.3462 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:06:57,667 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.9462 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:07:12,050 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.9762 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:07:26,083 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (31.4022 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:07:42,050 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.0402 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:07:55,285 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.1262 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:08:09,202 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.7542 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:08:23,318 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.5522 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:08:40,222 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (27.7402 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:08:56,066 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.0162 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:09:07,026 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.5062 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:09:21,269 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (27.7702 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:09:36,372 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.8582 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:09:50,988 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.9882 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:10:02,579 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (26.1402 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:10:47,420 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.1933 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:11:27,396 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.6493 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:11:57,142 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (26.2553 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:12:11,043 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.5593 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:12:23,224 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (27.6933 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:12:37,163 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (27.6812 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:12:53,293 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.0532 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:13:06,767 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.8392 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:13:20,178 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.2752 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:13:34,579 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (26.8673 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:13:50,401 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.6853 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:14:06,534 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (27.0493 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:14:19,445 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.0872 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:14:47,694 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.3533 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:25:18,256 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.2840 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:25:31,151 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.9199 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:25:44,812 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.6819 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:26:00,314 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (31.2879 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:26:16,460 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.7419 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:26:28,340 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.1579 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:26:41,625 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.2959 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:26:53,943 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.6299 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:27:06,461 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.9019 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:27:20,353 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.3959 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:27:34,955 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (31.3679 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:27:43,786 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.4379 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:27:56,878 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.1919 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:28:12,665 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (31.5019 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:28:23,328 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.4119 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:28:35,958 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (31.9279 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:28:51,439 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (33.4239 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:29:07,493 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.9799 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:29:25,357 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.5059 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:29:41,354 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (31.6439 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:29:57,390 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (31.5839 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:30:17,187 | INFO | bot-cuenta_demo_30usd-US500m | 🧠 RAG Memory: Registrado trade en US500m (LONG, PnL: -24.96 USD). Memoria total: 568
+2026-12-03 21:30:17,190 | WARNING | bot-cuenta_demo_30usd-US500m | 🛡️ Cooldown direccional activado en US500m para LONG por 90s tras Stop Loss (PnL: -24.96 USD)
+2026-12-03 21:35:13,108 | INFO | bot-cuenta_demo_30usd-XAUUSDm | 📅 Calendario Macroeconómico actualizado: 10 eventos de alto impacto para esta semana.
+2026-12-03 21:35:14,019 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.7665 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:35:29,045 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (27.9225 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:35:37,644 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.6565 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:35:50,917 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.9505 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:36:06,029 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (36.8565 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:36:22,676 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (34.4325 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:36:39,420 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (33.6745 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:36:56,049 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (35.8864 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:37:12,563 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (35.3085 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:37:28,095 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (38.1245 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:37:40,185 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (39.4425 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:37:53,604 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (43.1925 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:38:07,717 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (44.8565 USD) supera presupuesto 25.0000 USD
+2026-12-03 21:39:14,512 | INFO | bot-cuenta_demo_30usd-US30m | 🛡️ Trailing Stop actualizado en MT5 para US30m: SL=51129.3 (Ticket 791935543)
+2026-12-03 21:41:18,007 | INFO | bot-cuenta_demo_30usd-US30m | Orden MT5 completada con éxito. Ticket: 792273459
+2026-12-03 21:52:50,735 | INFO | bot-cuenta_demo_30usd-EURJPYm | 🛡️ SetupCircuitBreaker: Cooldown finalizado para EURJPYm | zone_bos_retest_m5_short | SHORT
+2026-12-03 21:53:19,308 | INFO | bot-cuenta_demo_30usd-US30m | 🛡️ Trailing Stop actualizado en MT5 para US30m: SL=51070.4 (Ticket 792273459)
+2026-12-03 21:58:37,368 | INFO | bot-cuenta_demo_30usd-US30m | Orden MT5 completada con éxito. Ticket: 792319528
+2026-12-03 22:10:25,259 | INFO | bot-cuenta_demo_30usd-USTECm | 🛡️ SetupCircuitBreaker: Cooldown finalizado para USTECm | zone_bos_retest_m5_short | SHORT
+2026-12-03 22:10:25,569 | INFO | bot-cuenta_demo_30usd-XAUUSDm | 📅 Calendario Macroeconómico actualizado: 10 eventos de alto impacto para esta semana.
+2026-12-03 22:10:29,042 | INFO | bot-cuenta_demo_30usd-USTECm | Orden MT5 completada con éxito. Ticket: 792352301
+2026-12-03 22:11:34,630 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.3448 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:11:48,955 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.6228 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:12:01,725 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (26.5328 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:12:59,734 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.1448 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:16:42,884 | INFO | bot-cuenta_demo_30usd-USTECm | Orden MT5 completada con éxito. Ticket: 792363030
+2026-12-03 22:16:44,072 | INFO | bot-cuenta_demo_30usd-USTECm | 🛡️ Trailing Stop actualizado en MT5 para USTECm: SL=27221.80 (Ticket 792352301)
+2026-12-03 22:20:07,308 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.5772 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:20:09,375 | INFO | bot-cuenta_demo_30usd-US500m | Orden MT5 completada con éxito. Ticket: 792373436
+2026-12-03 22:20:22,600 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.9632 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:20:39,479 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.2552 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:20:55,866 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (33.1192 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:21:08,988 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (32.3032 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:21:22,549 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (37.5872 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:21:37,039 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (37.7112 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:21:53,010 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (37.3292 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:22:04,937 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (36.1352 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:24:23,112 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (31.6972 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:24:37,291 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.8692 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:24:50,102 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.0952 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:25:04,438 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.0732 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:30:04,468 | INFO | bot-cuenta_demo_30usd-BTCUSDTm | 🛡️ SetupCircuitBreaker: Cooldown finalizado para BTCUSDTm | zone_bos_retest_m5_long | LONG
+2026-12-03 22:40:15,311 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.9716 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:40:25,278 | INFO | bot-cuenta_demo_30usd-XAUUSDm | 📅 Calendario Macroeconómico actualizado: 10 eventos de alto impacto para esta semana.
+2026-12-03 22:40:25,305 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.4415 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:40:39,419 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.1716 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:40:56,509 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.1795 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:41:12,679 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (29.9716 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:41:24,803 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (30.5376 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:41:40,774 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (28.0516 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:41:57,264 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (27.0895 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:42:10,070 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (26.9195 USD) supera presupuesto 25.0000 USD
+2026-12-03 22:45:04,130 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (25.4595 USD) supera presupuesto 25.0000 USD
+2026-12-03 23:25:10,371 | INFO | bot-cuenta_demo_30usd-US30m | 📅 Calendario Macroeconómico actualizado: 10 eventos de alto impacto para esta semana.
+2026-12-04 00:05:15,974 | INFO | bot-cuenta_demo_30usd-USTECm | 📅 Calendario Macroeconómico actualizado: 10 eventos de alto impacto para esta semana.
+2026-12-04 00:07:28,941 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (42.5502 USD) supera presupuesto 25.0000 USD
+2026-12-04 00:07:45,387 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (42.6902 USD) supera presupuesto 25.0000 USD
+2026-12-04 00:07:56,766 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (45.1142 USD) supera presupuesto 25.0000 USD
+2026-12-04 00:08:10,947 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (46.6222 USD) supera presupuesto 25.0000 USD
+2026-12-04 00:08:28,440 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (46.5502 USD) supera presupuesto 25.0000 USD
+2026-12-04 00:08:39,791 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (47.7302 USD) supera presupuesto 25.0000 USD
+2026-12-04 00:08:52,102 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (48.5462 USD) supera presupuesto 25.0000 USD
+2026-12-04 00:09:06,275 | WARNING | bot-cuenta_demo_30usd-XAUUSDm | Riesgo mínimo de XAUUSDm (51.1702 USD) supera presupuesto 25.0000 USD
+2026-12-04 00:34:14,102 | INFO | bot-cuenta_demo_30usd-US500m | 🛡️ Trailing Stop actualizado en MT5 para US500m: SL=7338.29 (Ticket 792373436)
+2026-12-04 00:34:18,203 | INFO | bot-cuenta_demo_30usd-USTECm | Orden MT5 completada con éxito. Ticket: 792639936
+2026-12-04 00:35:19,806 | INFO | bot-cuenta_demo_30usd-EURJPYm | 🛡️ Trailing Stop actualizado en MT5 para EURJPYm: SL=173.876 (Ticket 791943842)
+2026-12-04 00:35:26,099 | INFO | bot-cuenta_demo_30usd-EURJPYm | 📅 Calendario Macroeconómico actualizado: 10 eventos de alto impacto para esta semana.
+2026-12-04 00:35:27,660 | INFO | bot-cuenta_demo_30usd-EURJPYm | Orden MT5 completada con éxito. Ticket: 792643191
+2026-12-04 00:35:52,424 | INFO | bot-cuenta_demo_30usd-US30m | Orden MT5 completada con éxito. Ticket: 792645174
+2026-12-04 00:43:48,493 | INFO | bot-cuenta_demo_30usd-US500m | Orden MT5 completada con éxito. Ticket: 792662280
+2026-12-04 00:55:52,166 | INFO | bot-cuenta_demo_30usd-USTECm | Orden MT5 completada con éxito. Ticket: 792686041
+2026-12-04 00:55:52,955 | INFO | bot-cuenta_demo_30usd-USTECm | 🛡️ Trailing Stop actualizado en MT5 para USTECm: SL=26985.55 (Ticket 792639936)
+2026-12-04 00:59:58,676 | INFO | MainThread | Exchange: exness | Modo activo: demo | Símbolos: USDJPYm, EURUSDm, GBPUSDm, GBPJPYm, AUDUSDm, EURJPYm, XAUUSDm, XAGUSDm, BTCUSDTm, ETHUSDm, SOLUSDm, USOILm, UKOILm, USTECm, US30m, US500m, NVDAm, TSLAm, AAPLm, AMDm
+2026-12-04 00:59:58,762 | INFO | MainThread | Conexión a PostgreSQL EXITOSA (Host: 127.0.0.1:5433 | DB: trading_bot). Datos visibles en pgAdmin.
+2026-12-04 00:59:58,785 | INFO | MainThread | Memoria RAG cargada: 568 arquetipos de mercado disponibles
+2026-12-04 01:00:03,071 | INFO | MainThread | Terminal MT5 enlazado (C:\Program Files\MetaTrader 5\terminal64.exe); sesión verificada para 480694529 en Exness-MT5Trial11.
+2026-12-04 01:00:34,842 | INFO | MainThread | Exchange: exness | Modo activo: demo | Símbolos: USDJPYm, EURUSDm, GBPUSDm, GBPJPYm, AUDUSDm, EURJPYm, XAUUSDm, XAGUSDm, BTCUSDTm, ETHUSDm, SOLUSDm, USOILm, UKOILm, USTECm, US30m, US500m, NVDAm, TSLAm, AAPLm, AMDm
+2026-12-04 01:00:34,883 | INFO | MainThread | Conexión a PostgreSQL EXITOSA (Host: 127.0.0.1:5433 | DB: trading_bot). Datos visibles en pgAdmin.
+2026-12-04 01:00:34,897 | INFO | MainThread | Memoria RAG cargada: 568 arquetipos de mercado disponibles
+2026-12-04 01:00:38,169 | INFO | MainThread | Terminal MT5 enlazado (C:\Program Files\MetaTrader 5\terminal64.exe); sesión verificada para 480694529 en Exness-MT5Trial11.
+2026-12-04 01:00:41,857 | INFO | MainThread | 🚀 Dashboard Web iniciado y disponible en: http://localhost:8082
+2026-12-04 01:00:41,857 | INFO | bot-cuenta_demo_30usd-EURUSDm | Iniciando worker para cuenta_demo_30usd en EURUSDm
+2026-12-04 01:00:41,871 | INFO | bot-cuenta_demo_30usd-EURJPYm | Iniciando worker para cuenta_demo_30usd en EURJPYm
+2026-12-04 01:00:41,884 | INFO | bot-cuenta_demo_30usd-XAUUSDm | Iniciando worker para cuenta_demo_30usd en XAUUSDm
+2026-12-04 01:00:41,948 | INFO | bot-cuenta_demo_30usd-USTECm | Iniciando worker para cuenta_demo_30usd en USTECm
+2026-12-04 01:00:41,957 | INFO | bot-cuenta_demo_30usd-US30m | Iniciando worker para cuenta_demo_30usd en US30m
+2026-12-04 01:00:41,999 | INFO | bot-cuenta_demo_30usd-US500m | Iniciando worker para cuenta_demo_30usd en US500m
+2026-12-04 01:00:48,824 | INFO | market-news-advisor | 📰 Resumen Macro IA (fuentes oficiales): **Evento:** BEA publicó (2 dic 2026) PIB e ingreso personal por condado 2025. **Hecho:** PIB real aumentó en 2.131 condados, bajó en 947 y se mantuvo en 37. **Símbolos:** EURUSDm, EURJPYm, XAUUSDm, USTECm, US30m, US500m.
+2026-12-04 01:01:16,544 | INFO | bot-cuenta_demo_30usd-US30m | 🧠 RAG Memory: Registrado trade en US30m (SHORT, PnL: 22.10 USD). Memoria total: 569
+2026-12-04 01:01:18,695 | INFO | bot-cuenta_demo_30usd-US30m | 🧠 RAG Memory: Registrado trade en US30m (SHORT, PnL: 17.05 USD). Memoria total: 570
+2026-12-04 01:01:19,955 | INFO | bot-cuenta_demo_30usd-USTECm | 🧠 RAG Memory: Registrado trade en USTECm (SHORT, PnL: 39.73 USD). Memoria total: 571
+2026-12-04 01:01:19,964 | WARNING | bot-cuenta_demo_30usd-USTECm | 🛡️ SetupCircuitBreaker activado para USTECm | zone_bos_retest_m5_short | SHORT: Circuit breaker activo: WinRate bajo (25%, PnL: -18.65 USD) en últimos 4 trades (cooldown corto de 8 min hasta 06:09:19 UTC)
+2026-12-04 01:01:21,016 | INFO | bot-cuenta_demo_30usd-USTECm | 🧠 RAG Memory: Registrado trade en USTECm (SHORT, PnL: 6.17 USD). Memoria total: 572
+2026-12-04 01:01:22,121 | INFO | bot-cuenta_demo_30usd-EURUSDm | 🧠 RAG Memory: Registrado trade en EURUSDm (SHORT, PnL: 5.74 USD). Memoria total: 573
+2026-12-04 01:01:23,185 | INFO | bot-cuenta_demo_30usd-US500m | 🧠 RAG Memory: Registrado trade en US500m (SHORT, PnL: 17.78 USD). Memoria total: 574
+2026-12-04 01:01:24,247 | INFO | bot-cuenta_demo_30usd-EURJPYm | 🧠 RAG Memory: Registrado trade en EURJPYm (SHORT, PnL: 15.53 USD). Memoria total: 575
+2026-12-04 01:01:25,291 | INFO | bot-cuenta_demo_30usd-EURJPYm | 🧠 RAG Memory: Registrado trade en EURJPYm (SHORT, PnL: 5.00 USD). Memoria total: 576
+2026-12-04 01:01:26,054 | INFO | bot-cuenta_demo_30usd-US30m | 📅 Calendario Macroeconómico actualizado: 10 eventos de alto impacto para esta semana.
+2026-12-04 01:01:31,482 | INFO | bot-cuenta_demo_30usd-EURUSDm | Orden MT5 completada con éxito. Ticket: 792696983

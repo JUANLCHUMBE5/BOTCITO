@@ -29,19 +29,26 @@ New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
 
 $exclusions = @(
     ".venv",
+    ".git",
     "__pycache__",
     ".pytest_cache",
-    "dist"
+    "dist",
+    ".env"
 )
 
 Get-ChildItem -Force $ProjectRoot | Where-Object {
     $name = $_.Name
     if ($exclusions -contains $name) { return $false }
-    if (-not $IncludeState -and $name -in @(".env", "data", "logs")) { return $false }
+    if (-not $IncludeState -and $name -in @("data", "logs")) { return $false }
     return $true
 } | ForEach-Object {
     Copy-Item $_.FullName -Destination $payloadRoot -Recurse -Force
 }
+
+Get-ChildItem -Path $payloadRoot -Directory -Recurse -Force | Where-Object {
+    $_.Name -in @("__pycache__", ".pytest_cache", ".ruff_cache")
+} | Remove-Item -Recurse -Force
+Get-ChildItem -Path $payloadRoot -File -Recurse -Filter "*.pyc" | Remove-Item -Force
 
 $readme = @"
 Bundle: $BundleName
@@ -49,14 +56,17 @@ CreatedAt: $(Get-Date -Format s)
 ProjectRoot: $ProjectRoot
 IncludeState: $IncludeState
 
-Install on Ubuntu:
-  unzip $BundleName.zip
-  cd payload
-  chmod +x deploy/install_bundle.sh
-  ./deploy/install_bundle.sh
+Runtime: Windows con MetaTrader 5 Desktop instalado.
+
+Instalación:
+  1. Descomprime el bundle.
+  2. Copia .env.example a .env y completa los secretos.
+  3. Ejecuta: py -m venv .venv
+  4. Ejecuta: .venv\Scripts\python.exe -m pip install -r requirements.txt
+  5. Mantén trading_mode=paper hasta validar el sistema.
 
 If IncludeState is false:
-  copy .env.example to .env and complete your secrets before starting the service.
+  El bundle nunca incluye .env ni credenciales.
 "@
 
 Set-Content -Path (Join-Path $stagingRoot "BUNDLE_INFO.txt") -Value $readme -Encoding UTF8

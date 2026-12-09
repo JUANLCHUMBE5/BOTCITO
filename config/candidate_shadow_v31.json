@@ -1,0 +1,57 @@
+{
+  "profile_name": "BOTXRP_V31_CANDIDATE_SHADOW",
+  "version": "3.1-exp-candidate-1",
+  "shadow_only": true,
+  "execute_orders": false,
+  "real_trading_enabled": false,
+  "v31c_enabled": false,
+  "v31d_enabled": false,
+  "btc_shadow_only": true,
+  "news_intelligence": {
+    "enabled": true,
+    "mode": "preventive",
+    "target": "arm_b",
+    "shadow_only": true,
+    "execute_orders": false,
+    "primary_provider": "groq",
+    "fallback_provider": "gemini",
+    "cache_ttl_seconds": 900
+  },
+  "rag_authority_enabled": false,
+  "rag_mode": "passive",
+  "ml_authority_enabled": false,
+  "ml_mode": "passive",
+  "champion_zbr_c0_isolated_enabled": false,
+  "router_5_engines_enabled": false,
+  "strategy": {
+    "engines": ["Trend_Following", "Zone_BOS_Retest"],
+    "adaptive_rr": {
+      "enabled": true,
+      "min_rr": 2.0,
+      "max_rr": 4.0
+    },
+    "structural_trailing_m15": {
+      "enabled": true,
+      "enabled_symbols": ["USTECm", "EURUSDm"],
+      "excluded_symbols": ["US500m"],
+      "fallback_mode": "baseline_or_validated"
+    },
+    "position_scaling": {
+      "engine": "AdaptivePositionScalingEngine",
+      "enabled": true
+    }
+  },
+  "prospective_trace": {
+    "enabled": true,
+    "db_path": "data/shadow_comparative_trace.db",
+    "mode": "SHADOW"
+  },
+  "promotion_criteria": {
+    "min_oos_trades": 30,
+    "require_positive_net_expectancy_r": true,
+    "require_pf_above_baseline": true,
+    "max_drawdown_pct": 15.0,
+    "zero_critical_risk_breaches": true,
+    "require_complete_traceability": true
+  }
+}

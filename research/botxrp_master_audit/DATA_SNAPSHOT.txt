@@ -1,0 +1,156 @@
+POSTGRES_TABLES: ['account_snapshots', 'audit_events', 'circuit_breaker_state', 'news_events', 'paper_balance_adjustments', 'positions', 'prices', 'trades', 'xrp_market_history']
+
+=== 1. SEPARACION POR MODO (DEMO / PAPER / REAL) ===
+  mode=demo | total_rows=1510 | closes=835 | net_pnl=$1.28
+  mode=paper | total_rows=594 | closes=296 | net_pnl=$-287.00
+  mode=real | total_rows=1235 | closes=655 | net_pnl=$-4353.18
+
+=== 2. RECONCILIACION EXACTA DE INCONSISTENCIAS (02-03 DIC) ===
+Todos los simbolos (02-03 Dic): cierres brutos=75 | NetPnL=$+68.98
+Solo Top 6 (02-03 Dic):         cierres brutos=68 | NetPnL=$+89.76
+Simbolos fuera de Top 6 (02-03 Dic): cierres brutos=7 | NetPnL=$-20.78
+    NON-TOP6: 12-02 06:45 | GBPUSDm    | CLOSE_SHORT | qty=0.05 | pnl=$-11.70 | mt5_stop_loss
+    NON-TOP6: 12-02 06:45 | BTCUSDTm   | CLOSE_LONG  | qty=0.08 | pnl=$-0.80 | crypto_htf_macro_invalidation_long
+    NON-TOP6: 12-02 06:47 | BTCUSDTm   | CLOSE_LONG  | qty=0.08 | pnl=$-1.22 | crypto_htf_macro_invalidation_long
+    NON-TOP6: 12-02 06:49 | BTCUSDTm   | CLOSE_LONG  | qty=0.09 | pnl=$-0.86 | crypto_htf_macro_invalidation_long
+    NON-TOP6: 12-02 06:54 | BTCUSDTm   | CLOSE_LONG  | qty=0.08 | pnl=$-1.27 | crypto_htf_macro_invalidation_long
+    NON-TOP6: 12-02 07:19 | BTCUSDTm   | CLOSE_LONG  | qty=0.11 | pnl=$+0.97 | mt5_stop_loss
+    NON-TOP6: 12-02 07:27 | GBPUSDm    | CLOSE_LONG  | qty=0.1 | pnl=$-5.90 | exchange_desync_closed
+
+=== 3. FORENSE exchange_desync_closed (n=835, sum=$-4488.03) ===
+Top 10 peores outliers de exchange_desync_closed:
+  2026-09-01 01:17:07 | mode=real | XAUUSDm    | CLOSE_LONG  | qty=0.01 | price=4432.982 | pnl=$-4433.54
+  2026-09-01 20:03:07 | mode=real | USDJPYm    | CLOSE_LONG  | qty=0.02 | price=160.296 | pnl=$-52.00
+  2026-09-08 14:53:40 | mode=real | XAUUSDm    | CLOSE_LONG  | qty=0.02 | price=4362.637 | pnl=$-29.03
+  2026-09-07 21:58:09 | mode=real | XAUUSDm    | CLOSE_LONG  | qty=0.02 | price=4423.628 | pnl=$-20.17
+  2026-12-01 00:17:06 | mode=demo | XAUUSDm    | CLOSE_LONG  | qty=0.02 | price=3633.953 | pnl=$-14.98
+  2026-12-01 10:14:37 | mode=demo | US30m      | CLOSE_LONG  | qty=0.07 | price=50771.4 | pnl=$-14.57
+  2026-12-01 08:16:09 | mode=demo | USTECm     | CLOSE_LONG  | qty=0.13 | price=27210.01 | pnl=$-14.48
+  2026-12-01 09:48:15 | mode=demo | EURJPYm    | CLOSE_LONG  | qty=0.07 | price=174.082 | pnl=$-14.18
+  2026-09-07 00:05:34 | mode=real | XAUUSDm    | CLOSE_SHORT | qty=0.02 | price=4402.435 | pnl=$-13.15
+  2026-09-06 22:28:16 | mode=real | BTCUSDTm   | CLOSE_LONG  | qty=0.02 | price=79916.75 | pnl=$-11.14
+Sin outliers extremos (pnl <= -500): n=834 | sum=$-54.49
+
+=== 4. METRICAS INDEPENDIENTES POR MERCADO (TOP 6) ===
+
+-- PERIODO: NOV26_DEC03 --
+  USTECm   | ALL: n= 71 WR= 66.2% Net=$ +59.53 PF=1.41 Exp=$+0.84 AvgW=$ +4.38 AvgL=$ -6.09 MaxDD=$ 67.24 MaxL=4
+           | LONG:  n=52 WR= 78.8% Net=$+135.28 PF=3.60 | SHORT: n=19 WR= 31.6% Net=$ -75.75 PF=0.20
+  US500m   | ALL: n= 89 WR= 74.2% Net=$ -13.18 PF=0.91 Exp=$-0.15 AvgW=$ +2.10 AvgL=$ -6.60 MaxDD=$ 78.99 MaxL=5
+           | LONG:  n=70 WR= 77.1% Net=$  +8.43 PF=1.07 | SHORT: n=19 WR= 63.2% Net=$ -21.61 PF=0.46
+  US30m    | ALL: n= 33 WR= 45.5% Net=$ -15.10 PF=0.80 Exp=$-0.46 AvgW=$ +4.02 AvgL=$ -4.19 MaxDD=$ 34.73 MaxL=6
+           | LONG:  n=22 WR= 40.9% Net=$ -22.69 PF=0.59 | SHORT: n=11 WR= 54.5% Net=$  +7.59 PF=1.38
+  XAUUSDm  | ALL: n= 51 WR= 49.0% Net=$ +32.00 PF=1.20 Exp=$+0.63 AvgW=$ +7.82 AvgL=$ -6.28 MaxDD=$ 48.44 MaxL=7
+           | LONG:  n=39 WR= 46.2% Net=$ +40.93 PF=1.36 | SHORT: n=12 WR= 58.3% Net=$  -8.93 PF=0.82
+  EURUSDm  | ALL: n= 41 WR= 80.5% Net=$ +51.85 PF=2.11 Exp=$+1.26 AvgW=$ +2.99 AvgL=$ -5.84 MaxDD=$ 23.94 MaxL=2
+           | LONG:  n= 2 WR= 50.0% Net=$  -2.98 PF=0.07 | SHORT: n=39 WR= 82.1% Net=$ +54.83 PF=2.26
+  EURJPYm  | ALL: n= 43 WR= 51.2% Net=$ +19.19 PF=1.20 Exp=$+0.45 AvgW=$ +5.22 AvgL=$ -4.55 MaxDD=$ 36.83 MaxL=5
+           | LONG:  n=12 WR= 33.3% Net=$ +18.41 PF=1.44 | SHORT: n=31 WR= 58.1% Net=$  +0.78 PF=1.01
+
+-- PERIODO: DEC02_DEC03_ZBR --
+  USTECm   | ALL: n= 15 WR= 73.3% Net=$ +30.92 PF=1.51 Exp=$+2.06 AvgW=$ +8.31 AvgL=$-15.13 MaxDD=$ 48.38 MaxL=2
+           | LONG:  n=11 WR= 90.9% Net=$ +81.62 PF=38.96 | SHORT: n= 4 WR= 25.0% Net=$ -50.70 PF=0.13
+  US500m   | ALL: n= 11 WR= 54.5% Net=$ -59.90 PF=0.42 Exp=$-5.45 AvgW=$ +7.34 AvgL=$-20.79 MaxDD=$ 78.99 MaxL=4
+           | LONG:  n= 8 WR= 62.5% Net=$ -31.60 PF=0.58 | SHORT: n= 3 WR= 33.3% Net=$ -28.30 PF=0.02
+  US30m    | ALL: n= 11 WR= 72.7% Net=$  -8.17 PF=0.76 Exp=$-0.74 AvgW=$ +3.14 AvgL=$-11.09 MaxDD=$ 31.89 MaxL=1
+           | LONG:  n= 8 WR= 75.0% Net=$  -9.14 PF=0.65 | SHORT: n= 3 WR= 66.7% Net=$  +0.97 PF=1.13
+  XAUUSDm  | ALL: n=  9 WR= 77.8% Net=$ +50.31 PF=2.13 Exp=$+5.59 AvgW=$+13.53 AvgL=$-22.20 MaxDD=$ 44.41 MaxL=2
+           | LONG:  n= 8 WR= 87.5% Net=$ +72.02 PF=4.17 | SHORT: n= 1 WR=  0.0% Net=$ -21.71 PF=0.00
+  EURUSDm  | ALL: n=  6 WR= 66.7% Net=$ +25.08 PF=1.77 Exp=$+4.18 AvgW=$+14.43 AvgL=$-16.32 MaxDD=$ 23.94 MaxL=1
+           | LONG:  n= 0 WR=  0.0% Net=$  +0.00 PF=0.00 | SHORT: n= 6 WR= 66.7% Net=$ +25.08 PF=1.77
+  EURJPYm  | ALL: n= 16 WR= 62.5% Net=$ +51.52 PF=1.98 Exp=$+3.22 AvgW=$+10.39 AvgL=$ -8.73 MaxDD=$ 33.68 MaxL=2
+           | LONG:  n= 5 WR= 60.0% Net=$ +38.20 PF=2.81 | SHORT: n=11 WR= 63.6% Net=$ +13.32 PF=1.43
+
+=== 5. ANALISIS DE SESIONES (AMERICA/LIMA, NOV 26 - DEC 03, TOP 6) ===
+  Madrugada (00-04)  | n= 16 WR= 43.8% Net=$ -14.28 PF=0.46 Exp=$-0.89 MaxDD=$ 15.99
+  Manana (05-11)     | n=170 WR= 66.5% Net=$+166.10 PF=1.48 Exp=$+0.98 MaxDD=$ 64.65
+  Tarde (12-17)      | n= 33 WR= 39.4% Net=$  +4.46 PF=1.06 Exp=$+0.14 MaxDD=$ 55.67
+  Noche (18-23)      | n=109 WR= 68.8% Net=$ -21.99 PF=0.90 Exp=$-0.20 MaxDD=$134.51
+
+-- DESGLOSE POR MERCADO Y SESION (NOV 26 - DEC 03) --
+  USTECm   | Mad: n= 3 $ +3.26 | Man: n=28 $+17.35 | Tar: n= 4 $-13.25 | Noc: n=36 $+52.17
+  US500m   | Mad: n= 5 $ +2.36 | Man: n=42 $-11.02 | Tar: n=10 $+14.60 | Noc: n=32 $-19.12
+  US30m    | Mad: n= 3 $ -3.75 | Man: n=21 $-11.78 | Tar: n= 2 $ -4.40 | Noc: n= 7 $ +4.83
+  XAUUSDm  | Mad: n= 3 $-17.65 | Man: n=28 $+99.94 | Tar: n= 5 $ +2.37 | Noc: n=15 $-52.66
+  EURUSDm  | Mad: n= 0 $ +0.00 | Man: n=25 $+30.56 | Tar: n= 5 $+18.93 | Noc: n=11 $ +2.36
+  EURJPYm  | Mad: n= 2 $ +1.50 | Man: n=26 $+41.05 | Tar: n= 7 $-13.79 | Noc: n= 8 $ -9.57
+
+-- DESGLOSE HORARIO 00..23 LIMA (NOV 26 - DEC 03, TOP 6) --
+  00:00-00:59 | n= 5 WR= 40.0% Net=$ -15.05 PF=0.18
+  02:00-02:59 | n= 2 WR= 50.0% Net=$  -0.03 PF=0.86
+  03:00-03:59 | n= 6 WR= 33.3% Net=$  -1.72 PF=0.75
+  04:00-04:59 | n= 3 WR= 66.7% Net=$  +2.52 PF=3.08
+  05:00-05:59 | n=10 WR= 60.0% Net=$ +10.81 PF=3.57
+  06:00-06:59 | n=20 WR= 60.0% Net=$ +94.69 PF=4.03
+  07:00-07:59 | n=17 WR= 52.9% Net=$ +10.90 PF=1.34
+  08:00-08:59 | n=29 WR= 75.9% Net=$ +34.87 PF=1.58
+  09:00-09:59 | n=28 WR= 60.7% Net=$  -8.35 PF=0.91
+  10:00-10:59 | n=33 WR= 69.7% Net=$ -41.41 PF=0.48
+  11:00-11:59 | n=33 WR= 72.7% Net=$ +64.59 PF=2.41
+  12:00-12:59 | n=10 WR= 40.0% Net=$ -30.11 PF=0.32
+  13:00-13:59 | n= 7 WR=  0.0% Net=$ -21.81 PF=0.00
+  14:00-14:59 | n= 5 WR=  0.0% Net=$  -7.71 PF=0.00
+  15:00-15:59 | n= 1 WR=100.0% Net=$  +0.19 PF=99.90
+  16:00-16:59 | n= 8 WR= 87.5% Net=$ +64.59 PF=16.75
+  17:00-17:59 | n= 2 WR= 50.0% Net=$  -0.69 PF=0.30
+  18:00-18:59 | n= 8 WR=100.0% Net=$ +19.02 PF=99.90
+  19:00-19:59 | n=13 WR= 61.5% Net=$  -1.66 PF=0.89
+  20:00-20:59 | n=26 WR= 76.9% Net=$  -4.61 PF=0.93
+  21:00-21:59 | n=26 WR= 76.9% Net=$  -6.96 PF=0.89
+  22:00-22:59 | n=17 WR= 52.9% Net=$ -20.68 PF=0.47
+  23:00-23:59 | n=19 WR= 52.6% Net=$  -7.10 PF=0.85
+
+=== 6. ESPECIFICACIONES REALES MT5 (EXNESS DEMO STANDARD) ===
+
+=== 7. MONTE CARLO (2,000 SIMULACIONES, 100 TRADES) & CAPITAL PEQUENO ===
+
+-- SERIE: ACTUAL_68_ZBR (+0.023R/trade) (n=68, avgR=+0.023R) --
+  Cap=$   50 Risk=0.5% ($ 0.25/t) | Med100t=$  50.48 | P95_DD=  7.0% | Prob(DD>=30%)=  0.0%
+  Cap=$   50 Risk=1.0% ($ 0.50/t) | Med100t=$  51.23 | P95_DD= 13.4% | Prob(DD>=30%)=  0.0%
+  Cap=$   50 Risk=2.0% ($ 1.00/t) | Med100t=$  51.45 | P95_DD= 25.4% | Prob(DD>=30%)=  1.2%
+  Cap=$   50 Risk=3.0% ($ 1.50/t) | Med100t=$  51.60 | P95_DD= 35.6% | Prob(DD>=30%)= 13.7%
+  Cap=$  100 Risk=0.5% ($ 0.50/t) | Med100t=$ 100.98 | P95_DD=  6.9% | Prob(DD>=30%)=  0.0%
+  Cap=$  100 Risk=1.0% ($ 1.00/t) | Med100t=$ 102.30 | P95_DD= 13.5% | Prob(DD>=30%)=  0.0%
+  Cap=$  100 Risk=2.0% ($ 2.00/t) | Med100t=$ 103.07 | P95_DD= 25.5% | Prob(DD>=30%)=  1.4%
+  Cap=$  100 Risk=3.0% ($ 3.00/t) | Med100t=$ 104.38 | P95_DD= 35.9% | Prob(DD>=30%)= 13.5%
+  Cap=$  200 Risk=0.5% ($ 1.00/t) | Med100t=$ 201.99 | P95_DD=  7.2% | Prob(DD>=30%)=  0.0%
+  Cap=$  200 Risk=1.0% ($ 2.00/t) | Med100t=$ 203.70 | P95_DD= 13.7% | Prob(DD>=30%)=  0.0%
+  Cap=$  200 Risk=2.0% ($ 4.00/t) | Med100t=$ 206.52 | P95_DD= 26.0% | Prob(DD>=30%)=  1.3%
+  Cap=$  200 Risk=3.0% ($ 6.00/t) | Med100t=$ 208.71 | P95_DD= 35.7% | Prob(DD>=30%)= 13.9%
+  Cap=$  500 Risk=0.5% ($ 2.50/t) | Med100t=$ 506.39 | P95_DD=  6.8% | Prob(DD>=30%)=  0.0%
+  Cap=$  500 Risk=1.0% ($ 5.00/t) | Med100t=$ 510.97 | P95_DD= 13.6% | Prob(DD>=30%)=  0.0%
+  Cap=$  500 Risk=2.0% ($10.00/t) | Med100t=$ 511.59 | P95_DD= 26.1% | Prob(DD>=30%)=  1.6%
+  Cap=$  500 Risk=3.0% ($15.00/t) | Med100t=$ 523.92 | P95_DD= 36.5% | Prob(DD>=30%)= 14.4%
+
+-- SERIE: POST_FILTRO_LONG_LIKE (+0.21R/trade) (n=40, avgR=+0.214R) --
+  Cap=$   50 Risk=0.5% ($ 0.25/t) | Med100t=$  55.70 | P95_DD=  2.9% | Prob(DD>=30%)=  0.0%
+  Cap=$   50 Risk=1.0% ($ 0.50/t) | Med100t=$  61.66 | P95_DD=  6.0% | Prob(DD>=30%)=  0.0%
+  Cap=$   50 Risk=2.0% ($ 1.00/t) | Med100t=$  75.64 | P95_DD= 11.4% | Prob(DD>=30%)=  0.0%
+  Cap=$   50 Risk=3.0% ($ 1.50/t) | Med100t=$  92.84 | P95_DD= 17.0% | Prob(DD>=30%)=  0.1%
+  Cap=$  100 Risk=0.5% ($ 0.50/t) | Med100t=$ 111.29 | P95_DD=  2.8% | Prob(DD>=30%)=  0.0%
+  Cap=$  100 Risk=1.0% ($ 1.00/t) | Med100t=$ 123.54 | P95_DD=  5.8% | Prob(DD>=30%)=  0.0%
+  Cap=$  100 Risk=2.0% ($ 2.00/t) | Med100t=$ 150.15 | P95_DD= 11.7% | Prob(DD>=30%)=  0.0%
+  Cap=$  100 Risk=3.0% ($ 3.00/t) | Med100t=$ 184.80 | P95_DD= 17.2% | Prob(DD>=30%)=  0.0%
+  Cap=$  200 Risk=0.5% ($ 1.00/t) | Med100t=$ 222.18 | P95_DD=  3.0% | Prob(DD>=30%)=  0.0%
+  Cap=$  200 Risk=1.0% ($ 2.00/t) | Med100t=$ 245.66 | P95_DD=  5.9% | Prob(DD>=30%)=  0.0%
+  Cap=$  200 Risk=2.0% ($ 4.00/t) | Med100t=$ 302.59 | P95_DD= 11.8% | Prob(DD>=30%)=  0.0%
+  Cap=$  200 Risk=3.0% ($ 6.00/t) | Med100t=$ 364.77 | P95_DD= 16.5% | Prob(DD>=30%)=  0.1%
+  Cap=$  500 Risk=0.5% ($ 2.50/t) | Med100t=$ 556.50 | P95_DD=  2.9% | Prob(DD>=30%)=  0.0%
+  Cap=$  500 Risk=1.0% ($ 5.00/t) | Med100t=$ 618.50 | P95_DD=  5.8% | Prob(DD>=30%)=  0.0%
+  Cap=$  500 Risk=2.0% ($10.00/t) | Med100t=$ 751.69 | P95_DD= 11.9% | Prob(DD>=30%)=  0.0%
+  Cap=$  500 Risk=3.0% ($15.00/t) | Med100t=$ 915.96 | P95_DD= 16.7% | Prob(DD>=30%)=  0.0%
+
+=== 8. VIABILIDAD DE METAS FINANCIERAS (5, 10, 15, 20, 25, 30, 50 USD/SESION y 100 USD/DIA) ===
+Supuesto realista optimizado: Expectancy = +0.20R/trade, 3 trades limpios/sesion (0.60R/sesion promedio), Riesgo sano = 1.5% o 2.0%:
+  Meta $ 5/sesion ($ 10/dia) -> Requiere 1R=$  8.33 -> Capital @2%=$     417 | Capital @1%=$     833
+  Meta $10/sesion ($ 20/dia) -> Requiere 1R=$ 16.67 -> Capital @2%=$     833 | Capital @1%=$    1667
+  Meta $15/sesion ($ 30/dia) -> Requiere 1R=$ 25.00 -> Capital @2%=$    1250 | Capital @1%=$    2500
+  Meta $20/sesion ($ 40/dia) -> Requiere 1R=$ 33.33 -> Capital @2%=$    1667 | Capital @1%=$    3333
+  Meta $25/sesion ($ 50/dia) -> Requiere 1R=$ 41.67 -> Capital @2%=$    2083 | Capital @1%=$    4167
+  Meta $30/sesion ($ 60/dia) -> Requiere 1R=$ 50.00 -> Capital @2%=$    2500 | Capital @1%=$    5000
+  Meta $50/sesion ($100/dia) -> Requiere 1R=$ 83.33 -> Capital @2%=$    4167 | Capital @1%=$    8333
+
+=== 9. GIT LOG RECIENTE ===
+92e6531 Simplify README.md for CV presentation and move setup steps to INSTRUCTIONS.md
+6fb44dc Refactor README intro to highlight key engineering features for CV portfolio
+f5b6481 Initial commit: XRP Trading Bot module with full feature documentation

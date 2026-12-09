@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+echo "ERROR: este bundle usa MetaTrader5 y debe ejecutarse en Windows con MT5 Desktop."
+echo "La instalación Linux/systemd no es compatible con esta versión."
+exit 1
+
 BOT_DIR="${BOT_DIR:-/home/ubuntu/xrp-trading-bot}"
 BOT_USER="${BOT_USER:-ubuntu}"
 WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

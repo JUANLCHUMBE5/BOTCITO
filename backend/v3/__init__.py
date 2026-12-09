@@ -1,0 +1,78 @@
+"""BOTXRP V3.0 Unified Architecture — Common Typed Contracts and Feature Flags."""
+from __future__ import annotations
+
+from backend.v3.contracts import (
+    ExecutionDecision,
+    LearningEvent,
+    MarketContext,
+    MarketSnapshot,
+    PortfolioState,
+    PositionState,
+    ProfitProtectionDecision,
+    RiskDecision,
+    ShadowResult,
+    StrategyDecision,
+    TradingSignal,
+)
+from backend.v3.feature_flags import (
+    COMPONENT_CAPABILITIES,
+    DEFAULT_V3_COMPONENT_MODES,
+    ComponentCapability,
+    ComponentMode,
+    FeatureFlagError,
+    FlagChangeEvent,
+    V3FeatureFlags,
+)
+from backend.v3.live_bridge import V3LiveBridge, default_v3_demo_flag_config, get_shared_v3_bridge
+from backend.v3.signal_generator import generate_independent_v3_signals
+from backend.v3.unified_system import (
+    SHADOW_LAB_MODELS,
+    V21_FREEZE_TIMESTAMP_UTC,
+    V3_FREEZE_TIMESTAMP_UTC,
+    VIRTUAL_ACCOUNTS_USD,
+    FlagReloadResult,
+    ShadowModelComparison,
+    SystemErrorRecord,
+    UnifiedCycleResult,
+    UnifiedShadowLab,
+    UnifiedShadowLabConfig,
+    UnifiedV3System,
+    VirtualAccountState,
+)
+
+__all__ = [
+    "COMPONENT_CAPABILITIES",
+    "ComponentCapability",
+    "ComponentMode",
+    "DEFAULT_V3_COMPONENT_MODES",
+    "ExecutionDecision",
+    "FeatureFlagError",
+    "FlagChangeEvent",
+    "FlagReloadResult",
+    "LearningEvent",
+    "MarketContext",
+    "MarketSnapshot",
+    "PortfolioState",
+    "PositionState",
+    "ProfitProtectionDecision",
+    "RiskDecision",
+    "SHADOW_LAB_MODELS",
+    "ShadowModelComparison",
+    "ShadowResult",
+    "StrategyDecision",
+    "SystemErrorRecord",
+    "TradingSignal",
+    "UnifiedCycleResult",
+    "UnifiedShadowLab",
+    "UnifiedShadowLabConfig",
+    "UnifiedV3System",
+    "V21_FREEZE_TIMESTAMP_UTC",
+    "V3FeatureFlags",
+    "V3LiveBridge",
+    "V3_FREEZE_TIMESTAMP_UTC",
+    "VIRTUAL_ACCOUNTS_USD",
+    "VirtualAccountState",
+    "default_v3_demo_flag_config",
+    "generate_independent_v3_signals",
+    "get_shared_v3_bridge",
+]
