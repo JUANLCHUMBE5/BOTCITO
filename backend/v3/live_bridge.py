@@ -81,10 +81,13 @@ class V3LiveBridge:
         telemetry_path: str | Path = "data/v3_live_telemetry.json",
         p7_log_path: str | Path = "data/v3_p7_observer.jsonl",
         p7_state_path: str | Path = "data/v3_p7_state.json",
+        persist_min_interval_seconds: float = 15.0,
     ) -> None:
         self._lock = threading.Lock()
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="v3-shadow")
         self.telemetry_path = Path(telemetry_path)
+        self._persist_min_interval_seconds = max(0.0, float(persist_min_interval_seconds))
+        self._last_persist_monotonic: float = 0.0
         self.system = UnifiedV3System.from_config(
             default_v3_demo_flag_config(),
             p7_log_path=str(p7_log_path),
@@ -109,7 +112,7 @@ class V3LiveBridge:
         self._last_excursion_summary: dict[str, Any] = {}
         self._last_drawdown_pct: float = 0.0
         self._peak_equity_usd: float = 0.0
-        self._persist_telemetry()
+        self._persist_telemetry(force=True)
 
     def enqueue_bar_cycle(
         self,
@@ -426,9 +429,10 @@ class V3LiveBridge:
                 }
                 if res.shadow_lab_snapshot is not None:
                     self._last_shadow_lab = self.system.shadow_lab.summary()
-                self._persist_telemetry()
+                self._persist_telemetry(force=bool(res.system_errors))
 
-                logger.info(
+                log_fn = logger.info if (self._cycles_total == 1 or self._cycles_total % 20 == 0) else logger.debug
+                log_fn(
                     "V3.0 Telemetry Cycle | symbol=%s | signals=%d | cycles=%d | p7=%s | orders_v3=%d | latency_ms=%.2f",
                     symbol,
                     len(all_signals),
@@ -443,7 +447,7 @@ class V3LiveBridge:
                 self._errors_count += 1
                 self._last_errors.append({"component": "live_bridge", "error": str(exc)[:180]})
                 self._last_errors = self._last_errors[-20:]
-                self._persist_telemetry()
+                self._persist_telemetry(force=True)
             logger.warning("V3.0 LiveBridge non-blocking error (%s): %s", symbol, exc)
             return None
 
@@ -493,12 +497,21 @@ class V3LiveBridge:
             "recent_errors": list(self._last_errors),
         }
 
-    def _persist_telemetry(self) -> None:
+    def _persist_telemetry(self, *, force: bool = False) -> None:
         try:
+            now_mono = time.monotonic()
+            if (
+                not force
+                and self._cycles_total > 2
+                and self._persist_min_interval_seconds > 0.0
+                and (now_mono - self._last_persist_monotonic) < self._persist_min_interval_seconds
+            ):
+                return
             self.telemetry_path.parent.mkdir(parents=True, exist_ok=True)
             tmp = self.telemetry_path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(self.snapshot(), indent=2), encoding="utf-8")
+            tmp.write_text(json.dumps(self.snapshot(), separators=(",", ":")), encoding="utf-8")
             os.replace(tmp, self.telemetry_path)
+            self._last_persist_monotonic = now_mono
         except Exception as exc:
             logger.debug("Unable to persist V3 telemetry: %s", exc)
 

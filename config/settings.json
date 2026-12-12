@@ -50,7 +50,7 @@
   "high_score_cooldown_minutes": 0,
   "high_score_threshold": 100.0,
   "timeframe": "1m",
-  "poll_interval_seconds": 2,
+  "poll_interval_seconds": 8,
   "trading_mode": "demo",
   "database_path": "data/trading_bot.db",
   "log_path": "logs/bot.log",
