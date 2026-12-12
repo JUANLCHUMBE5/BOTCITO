@@ -8,7 +8,7 @@ import sys
 import threading
 import time
 from logging.handlers import RotatingFileHandler
-from typing import Any
+from typing import Any, Callable
 
 # Auto-delegar a .venv si el intérprete actual no tiene MetaTrader5 instalado
 _venv_python = os.path.join(os.path.dirname(__file__), ".venv", "Scripts", "python.exe")
@@ -84,6 +84,70 @@ def _release_single_instance_lock(handle: Any | None) -> None:
     ctypes.windll.kernel32.CloseHandle(handle)
 
 
+def _is_thread_alive(thread: Any) -> bool:
+    """Comprueba si un hilo está vivo sin quedar atrapado en mocks sin configurar."""
+    checker = getattr(thread, "is_alive", None)
+    return bool(callable(checker) and checker() is True)
+
+
+def _create_stop_handler(
+    stop_event: threading.Event,
+    received_signal: list[int | None],
+) -> Callable[[int, Any], None]:
+    """Crea un signal handler mínimo y seguro sin I/O ni locks de red/logging."""
+
+    def handle_stop(signum: int, _frame: Any) -> None:
+        received_signal[0] = signum
+        stop_event.set()
+
+    return handle_stop
+
+
+def _shutdown_runtime(
+    *,
+    stop_event: threading.Event,
+    controller: Any,
+    dashboard: Any,
+    fastapi_server: Any,
+    traders: list[Any],
+    news_advisor: Any,
+    instance_lock: Any | None,
+    received_signal: list[int | None] | None = None,
+) -> None:
+    """Detiene servidores y espera hilos en el hilo principal tras stop_event.set()."""
+    if received_signal and received_signal[0] is not None:
+        logging.info("Señal %s recibida. Cerrando bot...", received_signal[0])
+    stop_event.set()
+    if controller is not None:
+        try:
+            controller.pause()
+        except Exception as exc:
+            logging.warning("Error pausando controlador al cerrar: %s", exc)
+    if dashboard is not None:
+        try:
+            dashboard.stop()
+        except Exception as exc:
+            logging.warning("Error deteniendo WebDashboardServer: %s", exc)
+    if fastapi_server is not None:
+        try:
+            fastapi_server.stop()
+        except Exception as exc:
+            logging.warning("Error deteniendo FastAPIControlServer: %s", exc)
+    for trader in traders:
+        try:
+            if not hasattr(trader, "is_alive") or trader.is_alive() is not False:
+                trader.join(timeout=10.0)
+        except Exception as exc:
+            logging.warning("Error esperando hilo trader al cerrar: %s", exc)
+    if news_advisor is not None and getattr(news_advisor, "enabled", False):
+        try:
+            if not hasattr(news_advisor, "is_alive") or news_advisor.is_alive() is not False:
+                news_advisor.join(timeout=5.0)
+        except Exception as exc:
+            logging.warning("Error esperando hilo news_advisor al cerrar: %s", exc)
+    _release_single_instance_lock(instance_lock)
+
+
 def main() -> None:
     config_path = "config/settings.json"
     if "--config" in sys.argv:
@@ -111,7 +175,7 @@ def main() -> None:
     )
     notifier = TelegramNotifier(config.telegram)
 
-    if config.trading_mode == "real" and config.exchange != "exness":
+    if config.trading_mode == "real":
         for account in config.accounts:
             notifier.send_security_alert(
                 f"Modo REAL activado para la cuenta '{account.name}'."
@@ -198,13 +262,8 @@ def main() -> None:
         dashboard = WebDashboardServer(config, storage, controller, traders)
         dashboard.start()
 
-    def handle_stop(signum, _frame) -> None:
-        logging.info("Señal %s recibida. Cerrando bot...", signum)
-        stop_event.set()
-        controller.pause()
-        if dashboard:
-            dashboard.stop()
-        fastapi_server.stop()
+    received_signal: list[int | None] = [None]
+    handle_stop = _create_stop_handler(stop_event, received_signal)
 
     signal.signal(signal.SIGINT, handle_stop)
     signal.signal(signal.SIGTERM, handle_stop)
@@ -216,10 +275,19 @@ def main() -> None:
         if news_advisor.enabled:
             news_advisor.start()
 
-        for trader in traders:
-            trader.join()
+        while not stop_event.is_set() and any(_is_thread_alive(trader) for trader in traders):
+            stop_event.wait(timeout=0.5)
     finally:
-        _release_single_instance_lock(instance_lock)
+        _shutdown_runtime(
+            stop_event=stop_event,
+            controller=controller,
+            dashboard=dashboard,
+            fastapi_server=fastapi_server,
+            traders=traders,
+            news_advisor=news_advisor,
+            instance_lock=instance_lock,
+            received_signal=received_signal,
+        )
 
 
 if __name__ == "__main__":

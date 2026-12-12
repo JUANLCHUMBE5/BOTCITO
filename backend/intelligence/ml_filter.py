@@ -1,3 +1,10 @@
+"""NOTA DE CONSOLIDACIÓN ML: este módulo es la implementación OPERATIVA del
+filtro ML en producción (EntryQualityModel, FEATURE_NAMES, build_feature_frame).
+Existe una arquitectura alternativa en construcción bajo ``backend/ml/``
+(data/features/feedback/registry/serving); es el objetivo de consolidación
+futura. NO mover código entre ambos sin una pasada de migración dedicada.
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

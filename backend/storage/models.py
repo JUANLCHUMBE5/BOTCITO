@@ -36,3 +36,4 @@ class Position:
     institutional_setup_id: str | None = None
     invalidation_price: float | None = None
     initial_stop_loss_price: float = 0.0
+    mae_usd: float | None = None

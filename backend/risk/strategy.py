@@ -97,9 +97,9 @@ class MomentumStrategy:
         }.get(market_regime, 1.0)
         return stop_loss_pct * regime_sl_factor
 
-    def evaluate_position(self, position: Position, row) -> dict[str, float | str | bool]:
+    def evaluate_position(self, position: Position, row, jpy_usd_rate: float = 0.0) -> dict[str, float | str | bool]:
         from backend.services.position_evaluator import evaluate_long_position, evaluate_short_position
 
         if position.side == "SHORT":
-            return evaluate_short_position(position, row, self.config)
-        return evaluate_long_position(position, row, self.config)
+            return evaluate_short_position(position, row, self.config, jpy_usd_rate=jpy_usd_rate)
+        return evaluate_long_position(position, row, self.config, jpy_usd_rate=jpy_usd_rate)

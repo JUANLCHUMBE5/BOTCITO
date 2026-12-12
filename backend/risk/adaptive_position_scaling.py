@@ -61,6 +61,7 @@ class PositionScalingRequest:
     margin_per_min_lot_usd: float = 0.0
     rag_advisory_score: float = 0.5  # advisory only, zero order authority
     ml_advisory_prob: float = 0.5  # advisory only, zero order authority
+    min_multiplier: int = 1  # piso de multiplicador aplicado (2 = nunca bajar a x1)
 
 
 @dataclass(frozen=True)
@@ -202,8 +203,8 @@ class AdaptivePositionScalingEngine:
                 rejection_reason="min_lot_exceeds_risk_budget",
             )
 
-        # Evaluate candidate multiplier tiers descending (req_mult -> 1), NEVER exceeding max_allowed_lots
-        min_mult = 1
+        # Evaluate candidate multiplier tiers descending (req_mult -> min_mult), NEVER exceeding max_allowed_lots
+        min_mult = max(1, int(getattr(req, "min_multiplier", 1) or 1))
         applied_mult = 0
         chosen_lots_dec = Decimal("0")
         for m in range(req_mult, min_mult - 1, -1):
@@ -213,9 +214,17 @@ class AdaptivePositionScalingEngine:
                 chosen_lots_dec = cand_lots
                 break
         if chosen_lots_dec <= Decimal("0"):
-            if max_allowed_lots >= effective_min_lot:
+            floor_mult_lots = _align_down_step(base_lot * Decimal(min_mult), step)
+            if min_mult <= 1 and max_allowed_lots >= effective_min_lot:
                 applied_mult = 1
                 chosen_lots_dec = max_allowed_lots
+            elif (
+                floor_mult_lots >= effective_min_lot
+                and floor_mult_lots <= max_allowed_lots
+                and floor_mult_lots <= effective_max_lot
+            ):
+                applied_mult = min_mult
+                chosen_lots_dec = floor_mult_lots
             else:
                 return PositionScalingDecision(
                     symbol=req.symbol,
@@ -228,7 +237,7 @@ class AdaptivePositionScalingEngine:
                     effective_risk_pct=base_res.effective_risk_pct,
                     margin_required_usd=base_res.margin_required_usd,
                     calibrated_quality_score=q_score,
-                    rejection_reason="min_lot_exceeds_risk_budget",
+                    rejection_reason="min_multiplier_exceeds_risk_budget",
                 )
 
         chosen_lots = float(chosen_lots_dec)

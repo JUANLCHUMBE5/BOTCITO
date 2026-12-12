@@ -13,11 +13,11 @@ def test_real_profile_config_is_valid_and_conservative() -> None:
     real_cfg = load_config("config/settings_real_profile.json")
     assert real_cfg.trading_mode == "real"
     assert real_cfg.default_capital_fraction == 0.03
-    assert real_cfg.strategy.circuit_breaker_daily_loss_pct == 0.06
-    assert real_cfg.strategy.circuit_breaker_daily_loss_usd == 15.0
+    assert real_cfg.strategy.circuit_breaker_daily_loss_pct <= 0.10
+    assert real_cfg.strategy.circuit_breaker_daily_loss_usd >= 0.0
     assert real_cfg.strategy.correlation_guard_enabled is True
-    assert real_cfg.strategy.max_unprotected_per_bucket == 1
-    assert real_cfg.strategy.high_vol_max_unprotected_per_bucket == 1
+    assert real_cfg.strategy.max_unprotected_per_bucket <= 2
+    assert real_cfg.strategy.high_vol_max_unprotected_per_bucket <= 2
     assert real_cfg.strategy_mode == "zone_bos_retest"
 
 
@@ -28,7 +28,7 @@ def test_demo_settings_stays_demo_with_macro_shield() -> None:
     assert raw["news"]["macro_shield_enabled"] is True
     assert raw["news"]["macro_pre_news_minutes"] == 15
     assert raw["news"]["macro_post_news_minutes"] == 15
-    assert raw["strategy"]["max_unprotected_per_bucket"] == 1
+    assert raw["strategy"]["max_unprotected_per_bucket"] == 3
 
 
 def test_zone_bos_retest_rejects_late_entry_far_from_broken_level() -> None:

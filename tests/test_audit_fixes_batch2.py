@@ -8,9 +8,9 @@ import pandas as pd
 import pytest
 
 from backend.config import load_config
-from backend.modules.base.market_types import MarketCategory
-from backend.modules.crypto.strategy import CryptoMarketStrategy
-from backend.modules.gold.strategy import GoldMarketStrategy
+from backend.markets.base.market_types import MarketCategory
+from backend.markets.crypto.strategy import CryptoMarketStrategy
+from backend.markets.metals.strategy import GoldMarketStrategy
 from backend.services import market_entries
 from backend.services.position_evaluator import evaluate_long_position
 from backend.storage.models import Position

@@ -4,7 +4,7 @@ import logging
 import pandas as pd
 import pytest
 
-from backend.modules.gold.strategy import GoldMarketStrategy
+from backend.markets.metals.strategy import GoldMarketStrategy
 from backend.services.market_entries import evaluate_market_entry
 from backend.signals.institutional_tracker import InstitutionalSetupTracker
 from backend.signals.zone_bos_retest import detect_zone_bos_retest_setup, is_m5_accumulating

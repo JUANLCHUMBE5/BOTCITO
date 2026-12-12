@@ -8,9 +8,9 @@ import pytest
 
 from backend.intelligence.ml_filter import FEATURE_NAMES, EntryQualityModel
 from backend.intelligence.rag_memory import RAGMemoryEngine
-from backend.modules.crypto.strategy import CryptoMarketStrategy
-from backend.modules.gold.strategy import GoldMarketStrategy
-from backend.modules.indices.strategy import IndicesMarketStrategy
+from backend.markets.crypto.strategy import CryptoMarketStrategy
+from backend.markets.metals.strategy import GoldMarketStrategy
+from backend.markets.indices.strategy import IndicesMarketStrategy
 from backend.services.market_entries import evaluate_candle_quality
 from backend.signals.indicators import add_indicators
 

@@ -14,9 +14,9 @@ import pytest
 from backend.config import load_config
 from backend.controllers.web_server import ThreadingHTTPServer, WebDashboardServer
 from backend.intelligence.rag_memory import RAGMemoryEngine
-from backend.modules.energy.strategy import EnergyMarketStrategy
-from backend.modules.forex.strategy import ForexMarketStrategy
-from backend.modules.gold.strategy import GoldMarketStrategy
+from backend.markets.energy.strategy import EnergyMarketStrategy
+from backend.markets.forex.strategy import ForexMarketStrategy
+from backend.markets.metals.strategy import GoldMarketStrategy
 from backend.risk.risk import calculate_potential_loss
 from backend.services.position_evaluator import evaluate_long_position
 from backend.services.reconciliation import reconcile_exchange_position, restore_untracked_exchange_position
@@ -51,19 +51,19 @@ def test_adx_and_rsi_steady_rally_and_nonzero_index() -> None:
 
 def test_market_regime_neutral_h1_bearish_m15_is_rango_bajista(monkeypatch) -> None:
     monkeypatch.setattr(
-        "backend.services.trader.build_dataframe",
+        "backend.services.trader_context.build_dataframe",
         lambda raw: pd.DataFrame({"timestamp": [1, 2, 3], "open": 1.0, "high": 1.1, "low": 0.9, "close": 1.0, "volume": 1.0}),
     )
-    monkeypatch.setattr("backend.services.trader.add_indicators", lambda df: df)
-    monkeypatch.setattr("backend.services.trader.summarize_timeframe", lambda sig, tf: {})
-    monkeypatch.setattr("backend.services.trader.build_daily_liquidity_context", lambda df: {})
+    monkeypatch.setattr("backend.services.trader_context.add_indicators", lambda df: df)
+    monkeypatch.setattr("backend.services.trader_context.summarize_timeframe", lambda sig, tf: {})
+    monkeypatch.setattr("backend.services.trader_context.build_daily_liquidity_context", lambda df: {})
 
     def fake_tf_ctx(_df, timeframe):
         if timeframe == "15m":
             return {"trend_15m_bearish": True}
         return {}
 
-    monkeypatch.setattr("backend.services.trader.build_closed_timeframe_context", fake_tf_ctx)
+    monkeypatch.setattr("backend.services.trader_context.build_closed_timeframe_context", fake_tf_ctx)
 
     client = Mock()
     client.fetch_ohlcv.return_value = [[1, 1, 1, 1, 1, 1]] * 5
@@ -71,6 +71,7 @@ def test_market_regime_neutral_h1_bearish_m15_is_rango_bajista(monkeypatch) -> N
         symbol="USTECm",
         market_context_updated_at=None,
         market_context_cache={},
+        _tf_context_cache={},
         timeframe_dataframes={},
         client=client,
         logger=logging.getLogger("test-regime"),

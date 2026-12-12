@@ -13,6 +13,17 @@ Organizado en capas limpias con validación estricta en los límites y adaptador
 
 ```text
 backend/
+├── application/                     # Puertos de aplicación y supervisión de workers
+│   ├── ports.py                     # Contratos/puertos desacoplados del dominio
+│   ├── worker_supervisor.py         # Supervisión de hilos/workers por símbolo
+│   └── __init__.py
+│
+├── config/                          # Carga, validación y formateo de configuración
+│   ├── config.py                    # load_config, validate_config, uses_mt5_orders
+│   ├── config_models.py             # Dataclasses de configuración (AppConfig, StrategyConfig, etc.)
+│   ├── formatters.py                # Formateadores de moneda y métricas
+│   └── __init__.py
+│
 ├── dtos/                            # Data Transfer Objects (Pydantic I/O Schemas)
 │   ├── control.py                   # ControlRequestDTO, ControlResponseDTO
 │   ├── market.py                    # CandleDTO, TickerDTO, SymbolListDTO
@@ -28,15 +39,34 @@ backend/
 │   ├── error_handler.py             # Traducción global de excepciones a códigos HTTP
 │   └── __init__.py
 │
-├── repositories/                    # Capa de abstracción de datos
-│   ├── interfaces.py                # Contratos abstractos (IPositionRepository, ITradeRepository, IAuditRepository)
-│   ├── storage_repositories.py      # Implementaciones concretas sobre SQLite/Storage
-│   └── __init__.py
+├── execution/                       # Adaptador broker MT5/Paper y ejecución de órdenes
+│   ├── exchange_client.py           # ExchangeClient facade (conexión MT5 y mixins)
+│   ├── exchange_client_common.py    # Constantes, locks MT5 y UnconfirmedOrderError
+│   ├── exchange_market_data.py      # MarketDataMixin (OHLCV, ticks, margen, balance)
+│   ├── exchange_orders.py           # OrderExecutionMixin (órdenes, SL/TP, historial)
+│   ├── execution.py                 # OrderExecutor facade
+│   ├── execution_entry.py           # EntryExecutionMixin (sizing, validaciones y trazas)
+│   ├── execution_dispatch.py        # EntryDispatchMixin (envío MT5/Paper y enlaces de traza)
+│   ├── execution_closes.py          # OrderCloseMixin (cierres totales/parciales)
+│   └── execution_risk_budget.py     # Cálculo de presupuesto de riesgo por entrada
 │
-├── providers/                       # Fábrica de adaptadores a servicios externos
-│   ├── broker_provider.py           # BrokerProvider (MT5, Exness, Paper)
-│   ├── notifier_provider.py         # NotifierProvider (Telegram, Consola)
-│   └── __init__.py
+├── intelligence/                    # Motores de IA/ML, LLM y memoria operativa
+│   ├── ai_filter.py                 # Filtro de señales por IA
+│   ├── automatic_llm.py             # Revisión automática de planes con LLM
+│   ├── llm_advisor.py               # Asesoría LLM sobre contexto de mercado
+│   ├── loss_learning.py             # Aprendizaje de pérdidas operativas
+│   ├── ml_filter.py                 # EntryQualityModel (pipeline ML activo en producción)
+│   └── rag_memory.py                # RAGMemoryEngine (memoria de operaciones previas)
+│
+├── markets/                         # Perfiles de riesgo y estrategias por clase de activo
+│   ├── registry.py                  # Detección de categoría de mercado (detect_market_category)
+│   ├── base/                        # BaseStrategy, MarketCategory, MarketSession
+│   ├── crypto/                      # Perfil y estrategia para criptoactivos
+│   ├── energy/                      # Perfil y estrategia para energía
+│   ├── equities/                    # Perfil y estrategia para acciones
+│   ├── forex/                       # Perfil y estrategia para divisas (ForexRiskProfile)
+│   ├── indices/                     # Perfil y estrategia para índices
+│   └── metals/                      # Perfil y estrategia para metales (XAU/XAG)
 │
 ├── controllers/                     # Controladores y API REST / ASGI
 │   ├── fastapi_server.py            # Servidor FastAPI v2 (Endpoints /api/v2/*)
@@ -61,10 +91,20 @@ backend/
 │   ├── zones.py                     # SMC (Order Blocks, FVG, Liquidez)
 │   └── confluence.py                # Ponderador multi-timeframe de confluencias
 │
-└── storage/                         # Modelos y esquemas DDL
-    ├── models.py                    # Dataclass Position y modelos de persistencia
-    ├── db_schema.py                 # DDL SQLite / Postgres
-    └── storage.py                   # Adapter de base de datos
+├── storage/                         # Modelos y esquemas DDL
+│   ├── models.py                    # Dataclass Position y modelos de persistencia
+│   ├── db_schema.py                 # DDL SQLite / Postgres
+│   └── storage.py                   # Adapter de base de datos
+│
+└── v3/                              # Subsistemas v3 (Shadow/Demo, trazabilidad y RAG)
+    ├── contracts.py                 # Contratos y DTOs v3
+    ├── feature_flags.py             # Flags de activación v3
+    ├── intelligence*.py             # Análisis de liquidez, MTF, oportunidad y posición
+    ├── live_bridge.py               # Puente de ejecución y WeekendIntelligenceMode
+    ├── prospective_trace*.py        # ProspectiveTraceStore (trazabilidad prospectiva SQLite)
+    ├── rag_knowledge*.py            # Pipeline y motor de conocimiento RAG v3
+    ├── signal_generator.py          # Generador de señales v3
+    └── unified_system*.py           # Orquestación unificada y shadow lab
 ```
 
 ---
@@ -127,6 +167,6 @@ frontend/src/
 
 ## Verificación y Calidad de Código
 
-- **Backend:** 100% de la suite de pruebas unitarias (`python -m pytest tests`) pasando (72/72 pruebas).
+- **Backend:** 100% de la suite de pruebas unitarias (`.venv\Scripts\python.exe -m pytest tests -x -q`) pasando (360/360 pruebas).
 - **ML Pipeline:** Validación cruzada purgada y pipeline de inferencia testeados y activos.
 - **Frontend:** Build de producción TypeScript + Vite (`npm run build`) validado y compilado en `web/`.

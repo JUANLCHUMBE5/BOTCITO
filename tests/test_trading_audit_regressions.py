@@ -18,11 +18,12 @@ from backend.controllers.bot_controller import BotController
 from backend.controllers.fastapi_server import FastAPIControlServer, create_control_app
 from backend.controllers.dashboard_queries import DashboardQueries
 from backend.execution import exchange_client
+from backend.execution import exchange_market_data, exchange_orders
 from backend.execution.execution import OrderExecutor
 from backend.intelligence.automatic_llm import review_context
 from backend.ml.features.feature_pipeline import MLFeaturePipeline
-from backend.modules.forex.strategy import ForexMarketStrategy
-from backend.modules.indices.strategy import IndicesMarketStrategy
+from backend.markets.forex.strategy import ForexMarketStrategy
+from backend.markets.indices.strategy import IndicesMarketStrategy
 from backend.risk.risk import AccountRuntime
 from backend.risk.strategy import MomentumStrategy
 from backend.services import market_entries
@@ -60,6 +61,8 @@ def fake_mt5(monkeypatch, config):
         shutdown=Mock(),
     )
     monkeypatch.setattr(exchange_client, "mt5", api)
+    monkeypatch.setattr(exchange_market_data, "mt5", api)
+    monkeypatch.setattr(exchange_orders, "mt5", api)
     client = object.__new__(exchange_client.ExchangeClient)
     client.app_config = replace(config, trading_mode="demo")
     client.logger = logging.getLogger("test-mt5")
@@ -117,7 +120,7 @@ def test_mt5_partial_cannot_close_a_smaller_broker_position(fake_mt5):
 @pytest.mark.parametrize("side", ["LONG", "SHORT"])
 @pytest.mark.parametrize("outcome", ["filled", "below_min_close", "below_min_remainder", "rejected", "zero_fill", "stop_deferred"])
 def test_trader_partial_tp_commits_only_after_fill(config, monkeypatch, side, outcome):
-    monkeypatch.setattr("backend.execution.execution.time.sleep", lambda _: None)
+    monkeypatch.setattr("backend.execution.execution_dispatch.time.sleep", lambda _: None)
     strategy_config = replace(
         config.strategy, symbol_overrides={}, take_profit_ladder=[{"target_pct": 0.01, "close_ratio": 0.5}],
         take_profit_pct=0, breakeven_trigger_pct=0.01, profit_lock_activation_usd=100.0,
@@ -128,7 +131,7 @@ def test_trader_partial_tp_commits_only_after_fill(config, monkeypatch, side, ou
     initial_sl = 100 - sign
     position = Position("test", "TEST", 0.04, 0.04, 100, 4, initial_sl, 0, "demo", side=side, entry_order_id="22")
     strategy = Mock()
-    strategy.evaluate_position = lambda pos, row: MomentumStrategy.evaluate_position(
+    strategy.evaluate_position = lambda pos, row, **kw: MomentumStrategy.evaluate_position(
         SimpleNamespace(config=strategy_config), pos, row,
     )
     broker = Mock()
@@ -291,7 +294,7 @@ def test_tracker_counts_distinct_m5_bars_and_keeps_expiration():
 
 @pytest.mark.parametrize("symbol", ["EURUSDm", "USDJPYm", "BTCUSDTm", "USOILm", "USTECm", "XAUUSDm"])
 def test_institutional_signal_routes_to_tradable_symbols(symbol, monkeypatch, config):
-    from backend.modules import MarketStrategyRegistry
+    from backend.markets import MarketStrategyRegistry
 
     strategy = MarketStrategyRegistry.get_strategy(symbol, config)
     tracker = InstitutionalSetupTracker(symbol)
@@ -416,7 +419,7 @@ def test_main_composes_shared_workers_without_touching_a_terminal(config, monkey
 
 @pytest.mark.parametrize("symbol", ["EURUSDm", "USDJPYm", "XAUUSDm", "USOILm", "BTCUSDTm"])
 def test_market_entries_with_recorded_prices(symbol, config):
-    from backend.modules import MarketStrategyRegistry
+    from backend.markets import MarketStrategyRegistry
     from backend.signals.indicators import add_indicators
 
     raw_path = Path("data/training/raw") / f"{symbol}_M1.csv.gz"

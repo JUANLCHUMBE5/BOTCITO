@@ -62,6 +62,7 @@ def _apply_small_profit_protection(
     row: pd.Series,
     config: StrategyConfig,
     favorable_price: float,
+    jpy_usd_rate: float = 0.0,
 ) -> tuple[float, bool]:
     """Protege una ganancia monetaria usando PnL ejecutable y retención dinámica del pico."""
     units = _contract_units(position)
@@ -73,6 +74,10 @@ def _apply_small_profit_protection(
         if position.side == "LONG"
         else float(row.get("ask", row["close"]))
     )
+    # Conversión JPY→USD: el PnL cotizado en JPY se divide por la tasa USDJPY
+    # real. Para USDJPYm el propio precio sirve; para cruces (EURJPY, GBPJPY)
+    # se requiere jpy_usd_rate explícito para no dividir por el cruce errado.
+    jpy_divisor = jpy_usd_rate if jpy_usd_rate > 0 else current_executable
     peak_pnl = (
         (favorable_price - position.entry_price) * units
         if position.side == "LONG"
@@ -84,12 +89,12 @@ def _apply_small_profit_protection(
         else (position.entry_price - current_executable) * units
     )
     is_jpy = "JPY" in position.symbol.upper()
-    if is_jpy and current_executable > 0:
-        peak_pnl /= current_executable
-        current_pnl /= current_executable
-        # Proteger contra favorable_peak_pnl_usd heredados en Yenes (ej. > 50 JPY para 0.02 lotes)
-        if position.favorable_peak_pnl_usd > 50.0:
-            position.favorable_peak_pnl_usd /= current_executable
+    if is_jpy and jpy_divisor > 0:
+        peak_pnl /= jpy_divisor
+        current_pnl /= jpy_divisor
+
+    # Solo telemetria: minimo observado en esta instancia, sin alterar las salidas.
+    position.mae_usd = min(position.mae_usd or 0.0, current_pnl)
 
     improvement = config.value_for_symbol(
         position.symbol,
@@ -128,9 +133,9 @@ def _apply_small_profit_protection(
         r_initial_usd = initial_sl_dist * units
         atr_pct = max(float(row.get("atr_pct", 0.0)), 1e-6)
         atr_usd = position.entry_price * atr_pct * units
-        if is_jpy and current_executable > 0:
-            r_initial_usd /= current_executable
-            atr_usd /= current_executable
+        if is_jpy and jpy_divisor > 0:
+            r_initial_usd /= jpy_divisor
+            atr_usd /= jpy_divisor
         activation = max(r_initial_usd * r_multiple, atr_usd * 1.0)
 
     else:
@@ -195,8 +200,8 @@ def _apply_small_profit_protection(
             elif symbol.startswith(("US30", "USTEC", "US500", "BTC", "ETH", "SOL")):
                 breath_mult = 1.3
             min_breath_usd = atr_val * breath_mult * units
-            if is_jpy and current_executable > 0:
-                min_breath_usd /= current_executable
+            if is_jpy and jpy_divisor > 0:
+                min_breath_usd /= jpy_divisor
             dynamic_floor_usd = max(hard_retention_floor, peak - min_breath_usd)
         else:
             dynamic_floor_usd = max(hard_retention_floor, peak * retain_ratio)
@@ -204,8 +209,8 @@ def _apply_small_profit_protection(
     floor_usd = max(0.0, dynamic_floor_usd)
 
     price_delta = (
-        (floor_usd * current_executable / units)
-        if (is_jpy and current_executable > 0)
+        (floor_usd * jpy_divisor / units)
+        if (is_jpy and jpy_divisor > 0)
         else (floor_usd / units if units > 0 else 0.0)
     )
     if position.side == "LONG":
@@ -415,6 +420,7 @@ def _evaluate_position(
     setup: Any,
     *,
     short: bool,
+    jpy_usd_rate: float = 0.0,
 ) -> dict[str, Any]:
     invalidation = evaluate_institutional_invalidation(position, row, config=config, tracker=tracker, setup=setup)
     if invalidation["should_close"]:
@@ -445,7 +451,7 @@ def _evaluate_position(
         position.take_profit_price = entry * (1 + sign * take_profit)
 
     position.highest_price = better(position.highest_price or entry, price)
-    _, profit_stagnated = _apply_small_profit_protection(position, row, config, position.highest_price)
+    _, profit_stagnated = _apply_small_profit_protection(position, row, config, position.highest_price, jpy_usd_rate=jpy_usd_rate)
     be_trigger_dist = max(entry * breakeven_trigger, atr_val * 1.2)
     initial_sl_dist = abs(entry - position.stop_loss_price) if position.stop_loss_price > 0 else 0.0
     if not position.breakeven_armed and initial_sl_dist > 0:
@@ -530,11 +536,13 @@ def _evaluate_position(
 
 def evaluate_long_position(
     position: Position, row: pd.Series, config: StrategyConfig, tracker: Any = None, setup: Any = None,
+    jpy_usd_rate: float = 0.0,
 ) -> dict[str, Any]:
-    return _evaluate_position(position, row, config, tracker, setup, short=False)
+    return _evaluate_position(position, row, config, tracker, setup, short=False, jpy_usd_rate=jpy_usd_rate)
 
 
 def evaluate_short_position(
     position: Position, row: pd.Series, config: StrategyConfig, tracker: Any = None, setup: Any = None,
+    jpy_usd_rate: float = 0.0,
 ) -> dict[str, Any]:
-    return _evaluate_position(position, row, config, tracker, setup, short=True)
+    return _evaluate_position(position, row, config, tracker, setup, short=True, jpy_usd_rate=jpy_usd_rate)

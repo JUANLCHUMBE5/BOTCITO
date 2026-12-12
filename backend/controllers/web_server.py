@@ -95,6 +95,9 @@ class WebDashboardHandler(SimpleHTTPRequestHandler):
         path = parsed_url.path
         query = parse_qs(parsed_url.query)
 
+        if path.startswith("/api/") and not self._require_api_auth():
+            return
+
         if path == "/api/status":
             self._send_json(self.queries.status())
         elif path == "/api/symbols":

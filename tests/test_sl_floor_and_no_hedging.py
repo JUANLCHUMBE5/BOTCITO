@@ -9,11 +9,12 @@ import pytest
 from backend.config import load_config
 from backend.execution.execution import OrderExecutor
 from backend.intelligence.ai_filter import SignalDecision
-from backend.modules.gold.strategy import GoldMarketStrategy
-from backend.modules.indices.strategy import IndicesMarketStrategy
+from backend.markets.metals.strategy import GoldMarketStrategy
+from backend.markets.indices.strategy import IndicesMarketStrategy
 from backend.risk.risk import AccountRuntime, AccountState
 from backend.risk.strategy import MomentumStrategy
 from backend.services import market_entries, trader
+from backend.services import trader_evaluation, trader_signal_pipeline
 
 
 @pytest.mark.parametrize("symbol,entry,stop_distance,pct", [
@@ -100,12 +101,25 @@ def test_trader_blocks_buy_when_same_symbol_has_open_sell(monkeypatch):
     worker.storage.get_paper_daily_stats.return_value = {"entries": 0, "realized_pnl": 0}
     worker.macro_calendar.is_news_blocked.return_value = (False, "")
     worker.loss_pattern_guard.evaluate.return_value.blocked = False
+    worker.session_stats.adjustment.return_value = {
+        "score_bonus": 0.0, "risk_factor": 1.0, "samples": 0, "win_rate": 0.0,
+    }
+    worker._symbol_daily_loss_breached = Mock(return_value=False)
+    worker._weekend_close_imminent = Mock(return_value=False)
     worker._open_positions.return_value = [SimpleNamespace(side="SHORT")]
-    monkeypatch.setattr(trader, "evaluate_market_entry", Mock(return_value=(
+    monkeypatch.setattr(trader_signal_pipeline, "evaluate_market_entry", Mock(return_value=(
         "LONG", "gold_modular", SignalDecision(True, 99, "test", "buy"),
     )))
-    monkeypatch.setattr(trader, "build_closed_timeframe_context", Mock(return_value=None))
+    monkeypatch.setattr(trader_evaluation, "build_closed_timeframe_context", Mock(return_value=None))
     row = pd.Series({"close": 3000, "volume_ratio": 1, "atr_pct": 0.002, "rsi_14": 55, "macd": 0})
+
+    for stage in (
+        "_begin_signal_evaluation", "_detect_entry_signal", "_score_entry_signal",
+        "_apply_entry_gates", "_prepare_entry_plan", "_reserve_portfolio_capacity",
+        "_publish_signal_snapshot", "_apply_counter_trend_filters",
+        "_execute_approved_entry", "_audit_signal_evaluation",
+    ):
+        setattr(worker, stage, getattr(trader.AccountTrader, stage).__get__(worker))
 
     trader.AccountTrader._evaluate_signals(worker, pd.DataFrame([row]), row, {})
 

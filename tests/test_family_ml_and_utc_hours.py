@@ -15,11 +15,11 @@ from backend.intelligence.ml_filter import (
     EntryQualityModel,
     asset_family_for_symbol,
 )
-from backend.modules import MarketStrategyRegistry
-from backend.modules.base.market_session import MarketSessionManager
-from backend.modules.base.market_types import MarketCategory, MarketSessionState
-from backend.modules.crypto.strategy import CryptoMarketStrategy
-from backend.modules.indices.strategy import IndicesMarketStrategy
+from backend.markets import MarketStrategyRegistry
+from backend.markets.base.market_session import MarketSessionManager
+from backend.markets.base.market_types import MarketCategory, MarketSessionState
+from backend.markets.crypto.strategy import CryptoMarketStrategy
+from backend.markets.indices.strategy import IndicesMarketStrategy
 from backend.services.market_entries import evaluate_market_entry
 from backend.signals.institutional_tracker import (
     STATE_TRIGGER_CONFIRMED,

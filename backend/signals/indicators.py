@@ -11,6 +11,33 @@ def build_dataframe(ohlcv: list[list[float]]) -> pd.DataFrame:
     return frame
 
 
+def ema(series: pd.Series, period: int) -> pd.Series:
+    """EMA estándar usada por todos los detectores de tendencia."""
+    return series.astype(float).ewm(span=period, adjust=False).mean()
+
+
+def frame_atr(df: pd.DataFrame, period: int = 14, fallback_to_range: bool = False) -> float:
+    """ATR de una vela/frame completa; usa columna atr_14 si existe."""
+    if df is None or df.empty:
+        return 0.0
+    if "atr_14" in df.columns:
+        val = float(df["atr_14"].iloc[-1])
+        if np.isfinite(val) and val > 0:
+            return val
+    high = df["high"].astype(float)
+    low = df["low"].astype(float)
+    close = df["close"].astype(float)
+    tr = pd.concat(
+        [(high - low), (high - close.shift()).abs(), (low - close.shift()).abs()], axis=1
+    ).max(axis=1)
+    val = float(tr.tail(period).mean())
+    if np.isfinite(val) and val > 0:
+        return val
+    if fallback_to_range:
+        return float((high.iloc[-1] - low.iloc[-1]) or 0.0)
+    return 0.0
+
+
 def calculate_adx(df: pd.DataFrame, period: int = 14) -> pd.DataFrame:
     """Calcula +DI, -DI y ADX para medir fuerza direccional vs mercado lateral."""
     high = df["high"]

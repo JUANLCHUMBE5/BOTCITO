@@ -7,14 +7,17 @@ import logging
 import pandas as pd
 
 from backend.intelligence.ai_filter import SignalDecision
-from backend.modules.base.base_strategy import BaseMarketStrategy
-from backend.modules.base.market_types import MarketCategory
-from backend.modules.forex.risk_profile import ForexRiskProfile
+from backend.markets.base.base_strategy import BaseMarketStrategy
+from backend.markets.base.market_types import MarketCategory, MarketSessionState
+from backend.markets.forex.risk_profile import ForexRiskProfile
 from backend.signals.indicators import candle_size_ratios
 from backend.signals.institutional_price_action import detect_price_action_setups
 from backend.signals.institutional_tracker import InstitutionalSetupTracker
 from backend.signals.institutional_volume import evaluate_volume_setups
+from backend.signals.capitulation import detect_capitulation_setup
 from backend.signals.smc_fvg_fib import detect_smc_fvg_fib_setup
+from backend.signals.swing_htf import detect_swing_htf_setup
+from backend.signals.swing_h1 import detect_swing_h1_setup
 from backend.signals.zone_bos_retest import detect_zone_bos_retest_setup
 
 
@@ -31,7 +34,7 @@ def minimum_entry_stop(strategy: BaseMarketStrategy, price: float, spread: float
     minimum_stop = 0.0
     if strategy.category == MarketCategory.FOREX:
         minimum_stop = ForexRiskProfile.get_min_stop_distance(strategy.symbol)
-    elif strategy.category in (MarketCategory.GOLD, MarketCategory.INDICES):
+    elif strategy.category in (MarketCategory.GOLD, MarketCategory.INDICES, MarketCategory.EQUITIES):
         minimum_stop = float(strategy.get_risk_parameters().min_stop_distance_points or 0.0)
     elif strategy.category == MarketCategory.CRYPTO:
         minimum_stop = max(price * 0.0025, spread)
@@ -65,13 +68,58 @@ def evaluate_market_entry(
     symbol = strategy.symbol
     price = float(row["close"])
     session = strategy.get_session_info(strategy.candle_time(row))
+    context["session_state"] = str(getattr(session.state, "value", session.state) or "")
+    context["session_name"] = str(getattr(session, "current_session", "") or "")
     if not session.is_tradable:
         return "HOLD", "", SignalDecision(False, 0.0, "session_veto", session.reason)
 
     h1, m15, m5 = (timeframes.get(key) for key in ("1h", "15m", "5m"))
+    h4 = timeframes.get("4h")
     spread = float(context.get("micro_spread_pct", 0.0)) * price
     minimum_stop = minimum_entry_stop(strategy, price, spread)
     max_stop_distance = price * (0.008 if strategy.category == MarketCategory.GOLD else 0.012)
+
+    swing_cfg = getattr(getattr(strategy, "config", None), "strategy", None)
+    swing_enabled = True
+    if swing_cfg is not None and hasattr(swing_cfg, "bool_for_symbol"):
+        swing_enabled = swing_cfg.bool_for_symbol(symbol, "swing_htf_enabled", True)
+    if swing_enabled and context.get("session_state") == MarketSessionState.OPEN_ACTIVE.value:
+        swing_max_stop = price * (0.035 if strategy.category == MarketCategory.GOLD else 0.03)
+        swing = detect_swing_htf_setup(
+            h4, h1, m15, row, context, symbol, minimum_stop, swing_max_stop,
+        )
+        if swing.valid and meets_entry_geometry(
+            swing.direction, price, swing.stop_loss_price, swing.take_profit_price, minimum_stop,
+        ):
+            decision = SignalDecision(True, swing.score, swing.setup_name, swing.reason)
+            decision.stop_loss_price = swing.stop_loss_price
+            decision.take_profit_price = swing.take_profit_price
+            return swing.direction, swing.setup_name, decision
+
+    if context.get("session_state") == MarketSessionState.OPEN_ACTIVE.value:
+        swing1_max_stop = price * (0.025 if strategy.category == MarketCategory.GOLD else 0.02)
+        swing1 = detect_swing_h1_setup(
+            h1, m15, m5, row, context, symbol, minimum_stop, swing1_max_stop,
+        )
+        if swing1.valid and meets_entry_geometry(
+            swing1.direction, price, swing1.stop_loss_price, swing1.take_profit_price, minimum_stop,
+        ):
+            decision = SignalDecision(True, swing1.score, swing1.setup_name, swing1.reason)
+            decision.stop_loss_price = swing1.stop_loss_price
+            decision.take_profit_price = swing1.take_profit_price
+            return swing1.direction, swing1.setup_name, decision
+
+    cap_max_stop = price * (0.03 if strategy.category == MarketCategory.GOLD else 0.025)
+    cap = detect_capitulation_setup(
+        m15, h1, m5, row, context, symbol, minimum_stop, cap_max_stop,
+    )
+    if cap.valid and meets_entry_geometry(
+        cap.direction, price, cap.stop_loss_price, cap.take_profit_price, minimum_stop,
+    ):
+        decision = SignalDecision(True, cap.score, cap.setup_name, cap.reason)
+        decision.stop_loss_price = cap.stop_loss_price
+        decision.take_profit_price = cap.take_profit_price
+        return cap.direction, cap.setup_name, decision
 
     active_mode = (strategy_mode or str(getattr(strategy.config, "strategy_mode", "") or "")).lower()
     if active_mode == "zone_bos_retest":

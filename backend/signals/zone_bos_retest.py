@@ -15,17 +15,13 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from backend.signals.indicators import frame_atr as _shared_frame_atr
+from backend.signals.setup_base import SignalSetup
+
 
 @dataclass(frozen=True)
-class ZoneBosRetestSetup:
-    valid: bool
-    direction: str = ""
-    setup_name: str = ""
-    score: float = 0.0
-    stop_loss_price: float = 0.0
-    take_profit_price: float = 0.0
+class ZoneBosRetestSetup(SignalSetup):
     zone_level: float = 0.0
-    reason: str = ""
 
 
 def _round_levels(symbol: str, price: float) -> list[float]:
@@ -78,18 +74,7 @@ def find_important_zones(
 
 
 def _frame_atr(df: pd.DataFrame, period: int = 14) -> float:
-    if df is None or df.empty:
-        return 0.0
-    if "atr_14" in df.columns:
-        val = float(df["atr_14"].iloc[-1])
-        if np.isfinite(val) and val > 0:
-            return val
-    high = df["high"].astype(float)
-    low = df["low"].astype(float)
-    close = df["close"].astype(float)
-    tr = pd.concat([(high - low), (high - close.shift()).abs(), (low - close.shift()).abs()], axis=1).max(axis=1)
-    val = float(tr.tail(period).mean())
-    return val if np.isfinite(val) and val > 0 else float((high.iloc[-1] - low.iloc[-1]) or 0.0)
+    return _shared_frame_atr(df, period=period, fallback_to_range=True)
 
 
 def is_m5_accumulating(m5: pd.DataFrame | None) -> tuple[bool, str]:
@@ -155,10 +140,10 @@ def _evaluate_tf_bos_retest(
     upper_wick_ratio = (c_high - max(c_open, c_close)) / c_range
     lower_wick_ratio = (min(c_open, c_close) - c_low) / c_range
 
-    zone_tol = atr * 1.0
-    retest_tol = max(atr * 0.55, entry_price * 0.0005)
+    zone_tol = atr * 1.25
+    retest_tol = max(atr * 0.70, entry_price * 0.0006)
     sl_buffer = max(atr * 0.35, entry_price * 0.00025)
-    max_late_distance = max(atr * 1.5, retest_tol * 2.0)
+    max_late_distance = max(atr * 1.8, retest_tol * 2.0)
     ema20 = float(tf_df["close"].astype(float).ewm(span=min(20, len(tf_df)), adjust=False).mean().iloc[-1])
     max_ema_ext = atr * 1.5
 
@@ -287,8 +272,7 @@ def detect_zone_bos_retest_setup(
         return ZoneBosRetestSetup(False, reason="Sin zonas importantes detectadas.")
 
     regime_str = str(context.get("market_regime", "") or "").upper()
-    if regime_str == "RANGING_CHOP":
-        return ZoneBosRetestSetup(False, reason="Bloqueado: régimen RANGING_CHOP sin direccionalidad limpia.")
+    chop_regime = regime_str == "RANGING_CHOP"
 
     sym_upper = symbol.upper()
     rr_target = 2.0 if "BTC" in sym_upper else 3.0
@@ -308,7 +292,106 @@ def detect_zone_bos_retest_setup(
         if setup is not None and setup.valid:
             return setup
 
+    momentum = _detect_momentum_breakout(
+        h1, m5, price, minimum_stop, max_stop_distance, chop_regime,
+    )
+    if momentum is not None:
+        return momentum
+
     return ZoneBosRetestSetup(
         False,
         reason="Esperando llegada a zona importante + BOS + retroceso con confirmación en M5/M15.",
+    )
+
+
+def _detect_momentum_breakout(
+    h1: pd.DataFrame | None,
+    m5: pd.DataFrame | None,
+    price: float,
+    minimum_stop: float,
+    max_stop_distance: float,
+    chop_regime: bool,
+) -> ZoneBosRetestSetup | None:
+    """Entrada por impulso: vela M5 de cuerpo fuerte que rompe el extremo reciente
+    en la dirección del sesgo H1. Pensada para no perder rupturas cuando el precio
+    no devuelve a una zona con retroceso."""
+    if m5 is None or len(m5) < 8:
+        return None
+    direction = _h1_ema20_bias(h1)
+    if direction not in ("LONG", "SHORT"):
+        return None
+
+    tail = m5.tail(6)
+    confirm = tail.iloc[-1]
+    prior = tail.iloc[:-1]
+    c_open = float(confirm["open"])
+    c_close = float(confirm["close"])
+    c_high = float(confirm["high"])
+    c_low = float(confirm["low"])
+    body = abs(c_close - c_open)
+    atr = _frame_atr(m5)
+    if atr <= 0 or body < atr * 0.8:
+        return None
+
+    prior_high = float(prior["high"].max())
+    prior_low = float(prior["low"].min())
+    if direction == "LONG":
+        if not (c_close > c_open and c_close > prior_high):
+            return None
+    else:
+        if not (c_close < c_open and c_close < prior_low):
+            return None
+
+    # Confirmación de volumen cuando la columna existe
+    vol_col = None
+    for candidate in ("volume", "tick_volume", "real_volume"):
+        if candidate in m5.columns:
+            vol_col = candidate
+            break
+    if vol_col is not None:
+        avg_vol = float(m5[vol_col].tail(20).mean())
+        cur_vol = float(confirm.get(vol_col, 0.0) or 0.0)
+        if avg_vol > 0 and cur_vol < avg_vol * 1.05:
+            return None
+
+    # No perseguir el movimiento si ya quedó muy extendido del EMA20 M5
+    ema20 = float(m5["close"].astype(float).ewm(span=min(20, len(m5)), adjust=False).mean().iloc[-1])
+    max_extension = atr * (2.0 if chop_regime else 3.0)
+    if direction == "LONG" and (price - ema20) > max_extension:
+        return None
+    if direction == "SHORT" and (ema20 - price) > max_extension:
+        return None
+
+    buffer = max(atr * 0.3, price * 0.0002)
+    sign = 1 if direction == "LONG" else -1
+    if direction == "LONG":
+        stop = c_low - buffer
+        if price - stop < minimum_stop:
+            stop = price - minimum_stop
+        risk = price - stop
+        if risk <= 0 or risk > max_stop_distance + 1e-9:
+            return None
+        target = price + 2.2 * risk
+    else:
+        stop = c_high + buffer
+        if stop - price < minimum_stop:
+            stop = price + minimum_stop
+        risk = stop - price
+        if risk <= 0 or risk > max_stop_distance + 1e-9:
+            return None
+        target = price - 2.2 * risk
+    if target <= 0:
+        return None
+
+    return ZoneBosRetestSetup(
+        valid=True,
+        direction=direction,
+        setup_name=f"momentum_breakout_{direction.lower()}",
+        score=74.0,
+        stop_loss_price=stop,
+        take_profit_price=target,
+        reason=(
+            f"Ruptura por impulso M5 en dirección H1 ({direction}): "
+            f"cuerpo {body:.5f} >= 0.8*ATR, cierre fuera del rango previo."
+        ),
     )

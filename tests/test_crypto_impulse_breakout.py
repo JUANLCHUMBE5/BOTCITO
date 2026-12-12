@@ -6,7 +6,7 @@ from backend.intelligence.ml_filter import (
     allow_paper_btc_impulse_ml_override,
     canonical_setup_name,
 )
-from backend.modules.crypto.strategy import CryptoMarketStrategy
+from backend.markets.crypto.strategy import CryptoMarketStrategy
 
 
 def make_strategy() -> CryptoMarketStrategy:

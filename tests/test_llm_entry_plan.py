@@ -66,7 +66,8 @@ def test_changed_plan_blocks_before_broker_order():
 
 def test_reviewed_plan_matches_broker_and_persisted_stops(monkeypatch):
     from backend.storage.models import Position
-    monkeypatch.setattr("backend.execution.execution.time.sleep", lambda _: None)
+    monkeypatch.setattr("backend.execution.execution_dispatch.time.sleep", lambda _: None)
+    monkeypatch.setattr("MetaTrader5.order_calc_profit", lambda *args: -2.0)
     obj = executor()
     obj.app_config.telegram.notify_buys = False
     obj.client.validate_symbol_market.return_value = (True, "ok")

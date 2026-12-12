@@ -210,7 +210,6 @@ def build_session_context(
     lookback_minutes: int = 240,
     neutral_floor: float = 45.0,
     neutral_ceiling: float = 56.0,
-    small_tf_min_prob: float = 60.0,
     low_prob_threshold: float = 60.0,
 ) -> dict[str, float | str | bool]:
     """Evalúa la sesión de mercado horaria, estacionalidad y probabilidad de continuación."""

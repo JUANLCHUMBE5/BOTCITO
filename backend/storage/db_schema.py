@@ -305,9 +305,51 @@ def init_database_schema(connection: Any, is_postgres: bool = False) -> None:
         "CREATE INDEX IF NOT EXISTS idx_trades_account_time "
         "ON trades(account_name, created_at)"
     )
+    # Índices para las queries frecuentes de storage_trades.py:
+    #   WHERE account_name=? AND symbol=? AND side LIKE 'CLOSE_%' ...
+    #   WHERE account_name=? AND mode='paper'  (ledger / leaderboard)
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_trades_account_symbol "
+        "ON trades(account_name, symbol)"
+    )
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_trades_account_mode "
+        "ON trades(account_name, mode)"
+    )
+    # storage_trades.get_latest_account_snapshot: WHERE account_name=? ORDER BY id DESC
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_account_snapshots_account "
+        "ON account_snapshots(account_name)"
+    )
+    # storage_trades.get_paper_account_ledger:
+    #   SELECT SUM(amount_usdt) ... WHERE account_name=?
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_paper_balance_adjustments_account "
+        "ON paper_balance_adjustments(account_name)"
+    )
+    # storage_trades.get_recent_audit_events: WHERE symbol=? ORDER BY id DESC
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_audit_symbol_id "
+        "ON audit_events(symbol, id)"
+    )
+    # storage_history.get_hourly_history_context:
+    #   WHERE interval='1h' AND <hour_expr>=? ORDER BY timestamp DESC
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_xrp_history_interval_timestamp "
+        "ON xrp_market_history(interval, timestamp)"
+    )
     cursor.execute(
         "CREATE INDEX IF NOT EXISTS idx_audit_symbol_time "
         "ON audit_events(symbol, created_at)"
     )
+
+    # TODO(migracion-timestamps): positions.opened_at, positions.last_funding_at,
+    # prices.timestamp, xrp_market_history.timestamp, news_events.published_at y
+    # circuit_breaker_state.triggered_date siguen como TEXT a propósito.
+    # El código escribe/lee ISO strings con timezone (opened_at se parsea con
+    # datetime.fromisoformat / pd.to_datetime en varios servicios) y en Postgres
+    # TIMESTAMP devuelve datetime, lo que cambiaría el tipo que recibe la app.
+    # Migrar solo tras verificar todos los consumidores (ver
+    # scripts/migrate_pg_timestamps.py para la conversión de datos en Postgres).
 
     connection.commit()
